@@ -10,11 +10,13 @@
   const { t } = useI18n();
 
   // Action types for the button
-  type ActionType = 'create-link' | 'generate-password';
+  type ActionType = 'create-link' | 'generate-password' | 'generate-ssh-key';
 
   const props = defineProps({
     content: { type: String, default: '' },
     withGenerate: { type: Boolean, default: false },
+    /** Offer the "SSH key" action in the dropdown (parent must handle it). */
+    withSshKey: { type: Boolean, default: false },
     disabled: { type: Boolean, default: false },
     disableGenerate: { type: Boolean, default: false },
     cornerClass: { type: String, default: '' },
@@ -59,7 +61,8 @@
     if (selectedAction.value === 'generate-password') {
       return props.disableGenerate;
     }
-    return false;
+    // SSH key mode: the parent disables it until a key pair exists
+    return props.disabled;
   });
 
   const processCornerClass = (cornerClass: string | undefined): { leftCorner: string, rightCorner: string } => {
@@ -99,6 +102,7 @@
     const labels = {
       'create-link': t('web.LABELS.create_link_short'),
       'generate-password': t('web.COMMON.button_generate_secret_short'),
+      'generate-ssh-key': t('web.sshgen.submit'),
     };
     return labels[selectedAction.value];
   });
@@ -212,6 +216,26 @@ ry="2" />
           <path d="M7 11V7a5 5 0 0 1 10 0v4" />
         </svg>
         <!-- Generate Password Icon -->
+        <!-- SSH Key Icon (terminal prompt) -->
+        <svg
+          v-else-if="selectedAction === 'generate-ssh-key'"
+          xmlns="http://www.w3.org/2000/svg"
+          width="20"
+          height="20"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          class="size-5">
+          <polyline points="4 17 10 11 4 5" />
+          <line
+            x1="12"
+            y1="19"
+            x2="20"
+            y2="19" />
+        </svg>
         <svg
           v-else-if="selectedAction === 'generate-password'"
           xmlns="http://www.w3.org/2000/svg"
@@ -355,6 +379,40 @@ ry="2" />
           </svg>
         </span>
         <span class="font-medium">{{ t('web.COMMON.button_generate_secret_short') }}</span>
+      </button>
+
+      <!-- prettier-ignore-attribute class -->
+      <button
+        type="button"
+        v-if="props.withSshKey"
+        class="flex w-full items-center gap-3 border-0 bg-transparent px-4 py-3
+          text-left text-gray-800 transition-all duration-200
+          hover:bg-gray-100/80 hover:pl-5
+          dark:text-gray-200 dark:hover:bg-gray-700/80
+          group"
+        @click="setAction('generate-ssh-key')"
+        data-testid="split-button-option-generate-ssh-key">
+        <span class="flex items-center text-brand-500 dark:text-brand-400 transition-transform duration-200 group-hover:scale-110">
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            width="20"
+            height="20"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            class="size-5">
+            <polyline points="4 17 10 11 4 5" />
+            <line
+              x1="12"
+              y1="19"
+              x2="20"
+              y2="19" />
+          </svg>
+        </span>
+        <span class="font-medium">{{ t('web.sshgen.mode') }}</span>
       </button>
     </div>
   </div>

@@ -18,6 +18,7 @@
   import OIcon from '@/shared/components/icons/OIcon.vue';
   import SecretTitleInput from '@/shared/components/forms/SecretTitleInput.vue';
   import PasswordGeneratorConfig from '@/shared/components/forms/PasswordGeneratorConfig.vue';
+  import SshKeyGeneratorConfig from '@/shared/components/forms/SshKeyGeneratorConfig.vue';
   import SplitButton from '@/shared/components/ui/SplitButton.vue';
   import { useDomainContext } from '@/shared/composables/useDomainContext';
   import { usePrivacyOptions } from '@/shared/composables/usePrivacyOptions';
@@ -150,6 +151,7 @@
 
         operations.reset();
         clearTextarea();
+        sshGeneratorKey.value++; // never share the same SSH key pair twice
 
         // Restore TTL to previous value (sticky across submissions)
         operations.updateField('ttl', preservedTtl as number);
@@ -163,9 +165,9 @@
         });
         emit('created', newMessage);
 
-        // Navigate to receipt page if workspace mode is off OR if generating password
-        // (generated passwords must be viewed on receipt page since they're only shown once)
-        if (!localReceiptStore.workspaceMode || selectedAction.value === 'generate-password') {
+        // Navigate to receipt page if workspace mode is off OR if generating a
+        // password or SSH key (generated content is only shown once there)
+        if (!localReceiptStore.workspaceMode || selectedAction.value !== 'create-link') {
           router.push(`/receipt/${newMessage.receiptExtid}`);
         } else {
           loggingService.debug('[WorkspaceSecretForm] staying on page', {
@@ -209,7 +211,9 @@
   );
 
   // Track selected action from SplitButton
-  const selectedAction = ref<'create-link' | 'generate-password'>('create-link');
+  const selectedAction = ref<'create-link' | 'generate-password' | 'generate-ssh-key'>(
+    'create-link'
+  );
 
   // Recipient field shows in create-link mode unless ui.capabilities.recipient
   // is explicitly disabled. An unset flag is treated as enabled (config default).
@@ -226,10 +230,19 @@
   const shortcutHint = computed(() => (isMac.value ? '⌘ Enter' : 'Ctrl Enter'));
 
   const generatedPassword = ref('');
+  // Private key (plus public key when chosen) from the SSH key generator
+  const generatedSshKey = ref('');
+  // Bumped after each created secret so the generator remounts with a new pair
+  const sshGeneratorKey = ref(0);
 
   // Form submission handlers
   const handleSubmit = () => {
     // Use appropriate submission type based on selected action
+    if (selectedAction.value === 'generate-ssh-key') {
+      if (!generatedSshKey.value) return; // key pair still being generated
+      operations.updateField('secret', generatedSshKey.value);
+      return submit('conceal');
+    }
     if (selectedAction.value === 'generate-password') {
       if (generatedPassword.value) {
         operations.updateField('secret', generatedPassword.value);
@@ -389,6 +402,16 @@
               :corner-class="cornerClass"
               @update:password="(val) => (generatedPassword = val)" />
           </div>
+
+          <!-- SSH key pair generator: the private key becomes the secret -->
+          <div
+            v-if="selectedAction === 'generate-ssh-key'"
+            :class="[cornerClass]">
+            <SshKeyGeneratorConfig
+              :key="sshGeneratorKey"
+              :corner-class="cornerClass"
+              @update:content="(val) => (generatedSshKey = val)" />
+          </div>
         </div>
 
         <!-- Actions Footer -->
@@ -434,10 +457,14 @@
               <div class="flex w-full items-center gap-2.5 sm:ml-auto sm:w-auto">
                 <SplitButton
                   :with-generate="true"
+                  :with-ssh-key="true"
                   :corner-class="cornerClass"
                   :primary-color="primaryColor"
                   :button-text-light="buttonTextLight"
-                  :disabled="selectedAction === 'create-link' && !hasContent"
+                  :disabled="
+                    (selectedAction === 'create-link' && !hasContent) ||
+                    (selectedAction === 'generate-ssh-key' && (!generatedSshKey || isSubmitting))
+                  "
                   :disable-generate="selectedAction === 'create-link' && hasContent"
                   :keyboard-shortcut-enabled="true"
                   :show-keyboard-hint="false"
