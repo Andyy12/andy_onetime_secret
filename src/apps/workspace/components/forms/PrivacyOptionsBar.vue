@@ -65,17 +65,18 @@
 <template>
   <div
     v-bind="$attrs"
-    class="relative z-10 rounded-lg border border-gray-200/60 bg-white/80 px-4 py-3 shadow-sm backdrop-blur-sm
-      dark:border-gray-700/60 dark:bg-gray-800/80 sm:px-6">
-    <div class="flex flex-wrap items-center gap-4">
+    class="relative z-10 rounded-[18px] px-4 py-3 sm:px-5"
+    style="background: var(--card); border: 1px solid var(--line); box-shadow: var(--shadow-card)">
+    <div class="flex flex-wrap items-center gap-3">
       <!-- Privacy Options Label (sm+ only; on mobile the shield is inside the pill) -->
       <div class="hidden items-center gap-2 sm:flex">
         <OIcon
           collection="material-symbols"
           name="shield-outline"
-          class="size-5 text-gray-500 dark:text-gray-400"
+          class="size-5"
+          style="color: var(--acento)"
           aria-hidden="true" />
-        <span class="text-sm font-medium font-brand text-gray-700 dark:text-gray-300">
+        <span class="text-sm font-medium" style="color: var(--ink-2)">
           {{ t('web.COMMON.secret_privacy_options') }}
         </span>
       </div>

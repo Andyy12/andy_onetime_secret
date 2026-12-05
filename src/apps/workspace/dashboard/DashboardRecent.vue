@@ -8,6 +8,8 @@
   import OIcon from '@/shared/components/icons/OIcon.vue';
   import SecretReceiptTable from '@/apps/secret/components/SecretReceiptTable.vue';
   import { InlineToast } from '@/shared/components/ui/notifications';
+  import V14Icon from '@/shared/components/v14/V14Icon.vue';
+  import V14PageHead from '@/shared/components/v14/V14PageHead.vue';
   import { useReceiptList } from '@/shared/composables/useReceiptList';
   import { onMounted, computed, ref, onBeforeUnmount } from 'vue';
 
@@ -62,11 +64,39 @@
 </script>
 
 <template>
-  <div class="container mx-auto min-w-[320px] max-w-2xl">
+  <div class="mx-auto w-full min-w-[320px] max-w-5xl">
+    <V14PageHead :title="t('web.LABELS.title_recent_secrets')">
+      <template #actions>
+        <span v-if="recordCount > 0" class="v14-pill-tag">
+          {{ t('web.LABELS.items_count', { count: recordCount }) }}
+        </span>
+        <button
+          type="button"
+          class="v14-btn"
+          :aria-label="t('web.LABELS.refresh')"
+          @click="handleRefresh">
+          <OIcon
+            collection="heroicons"
+            name="arrow-path"
+            :class="['size-4', { 'animate-spin': isRefreshing }]" />
+          <span>{{ t('web.LABELS.refresh') }}</span>
+        </button>
+        <router-link to="/" class="v14-btn v14-btn--accent">
+          <V14Icon name="plus" :size="16" />
+          <span>{{ t('web.COMMON.button_create_secret') }}</span>
+        </router-link>
+      </template>
+    </V14PageHead>
+
     <section
       :id="sectionId"
       aria-labelledby="dashboard-recent-heading"
-      class="mt-6">
+      class="v14-card"
+      style="--d: 70ms">
+      <h2 id="dashboard-recent-heading" class="sr-only">
+        {{ t('web.LABELS.title_recent_secrets') }}
+      </h2>
+
       <ErrorDisplay
         v-if="error"
         :error="error" />
@@ -76,43 +106,6 @@
       </div>
 
       <div v-else>
-        <!-- Section header with count and refresh button -->
-        <div
-          v-if="recordCount > 0"
-          class="mb-4 flex items-center justify-between">
-          <!-- prettier-ignore-attribute class -->
-          <div>
-            <h2
-              id="dashboard-recent-heading"
-              class="text-lg font-medium text-gray-600 dark:text-gray-300">
-              {{ t('web.LABELS.title_recent_secrets') }}
-            </h2>
-          </div>
-
-          <div
-            class="flex items-center gap-3">
-            <span class="text-sm text-gray-500 dark:text-gray-400">
-              {{ t('web.LABELS.items_count', { count: recordCount }) }}
-            </span>
-            <!-- prettier-ignore-attribute class -->
-            <button
-              v-if="false"
-              @click="handleRefresh"
-              class="flex items-center gap-1 rounded p-1.5
-                text-gray-500 hover:bg-gray-100 hover:text-gray-700
-                dark:text-gray-400 dark:hover:bg-gray-800 dark:hover:text-gray-200"
-              :aria-label="t('web.LABELS.refresh')"
-              type="button">
-              <OIcon
-                collection="heroicons"
-                name="arrow-path"
-                :class="['size-4', { 'animate-spin': isRefreshing }]" />
-              <span class="sr-only">{{ t('web.LABELS.refresh') }}</span>
-            </button>
-          </div>
-        </div>
-
-        <!-- Content area -->
         <div
           role="region"
           aria-live="polite">
@@ -123,8 +116,8 @@
             :is-loading="isLoading"
             :aria-labelledby="'dashboard-recent-heading'" />
           <EmptyState
-            :showAction="true"
             v-else
+            :show-action="true"
             action-route="/"
             :action-text="t('web.secrets.create_a_secret')">
             <template #title>
@@ -138,7 +131,6 @@
         </div>
       </div>
 
-      <!-- Toast notification for actions -->
       <InlineToast
         :show="showToast"
         :message="toastMessage"

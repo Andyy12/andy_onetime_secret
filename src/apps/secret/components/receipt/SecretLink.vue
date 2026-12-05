@@ -46,11 +46,9 @@
       {{ t('web.LABELS.passphrase_protected') }}
     </div>
 
-    <!-- prettier-ignore-attribute class -->
     <div
-      class="group relative overflow-hidden rounded-lg
-        border-gray-200 bg-white shadow-md
-        dark:border-gray-700 dark:bg-gray-800">
+      class="group relative overflow-hidden"
+      style="background: var(--card)">
       <!-- Momentum Indicator - Enhanced Animation -->
       <div class="absolute left-0 top-0 h-1.5 w-full overflow-hidden">
         <div
@@ -98,15 +96,12 @@
         v-if="!details.show_recipients"
         class="flex items-start px-5 py-3">
         <div class="group/link relative min-w-0 grow">
-          <!-- prettier-ignore-attribute class -->
           <textarea
             ref="linkInput"
             readonly
             :value="record.share_url ?? ''"
-            class="w-full resize-none rounded-md
-              border-0 bg-slate-50 px-3 py-2.5 font-mono text-sm text-gray-900
-              focus:ring-1 focus:ring-green-500
-              dark:bg-slate-900 dark:text-gray-100 sm:text-base"
+            style="background: var(--soft); border: 1px solid var(--line); color: var(--ink)"
+            class="w-full resize-none rounded-[14px] px-3.5 py-2.5 font-mono text-sm focus:outline-none sm:text-base"
             :aria-label="t('web.secrets.secret_link')"></textarea>
         </div>
 
@@ -177,7 +172,9 @@
     </div>
 
     <!-- Terminal / cURL snippet -->
-    <details class="group mt-4 rounded-lg border border-gray-200 bg-white/70 p-3 text-xs shadow-2xs backdrop-blur-xs transition dark:border-gray-700/60 dark:bg-slate-800/60">
+    <details
+      class="group m-4 rounded-[16px] p-3.5 text-xs transition"
+      style="background: var(--soft); border: 1px solid var(--line)">
       <summary class="flex cursor-pointer items-center justify-between font-medium text-gray-700 select-none hover:text-gray-900 dark:text-gray-300 dark:hover:text-white">
         <span class="flex items-center gap-2">
           <span class="font-mono text-brand-600 dark:text-brand-400">&gt;_</span>

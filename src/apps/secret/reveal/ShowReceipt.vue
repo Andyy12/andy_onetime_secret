@@ -91,18 +91,14 @@
 <template>
   <div class="flex flex-col">
     <div class="container mx-auto px-4">
-      <!--  Add Back navigation link -->
-      <!-- prettier-ignore-attribute class -->
       <button
         type="button"
         @click="goBack"
-        class="mb-4 mt-2 inline-flex items-center gap-2 text-lg font-medium
-        text-gray-600 hover:text-gray-800
-        dark:text-gray-300 dark:hover:text-gray-200">
+        class="v14-btn mb-5 mt-1">
         <OIcon
           collection="heroicons"
           name="arrow-left"
-          size="6" />
+          size="5" />
         {{ t('web.COMMON.back') }}
       </button>
 
@@ -115,15 +111,9 @@
       <div
         v-else-if="record && details"
         class="mx-auto max-w-3xl space-y-10">
-        <!-- Main Card with Enhanced Styling -->
-        <!-- prettier-ignore-attribute class -->
+        <!-- Main Card in Dashboard v14 .v14-card -->
         <div
-          class="overflow-hidden rounded-xl border border-gray-200/60
-          bg-gradient-to-br from-white to-gray-50/30
-          shadow-[0_4px_16px_rgb(0,0,0,0.08),0_1px_4px_rgb(0,0,0,0.06)]
-          backdrop-blur-sm
-          dark:border-gray-700/60 dark:from-slate-900 dark:to-slate-800/30
-          dark:shadow-none">
+          class="v14-card overflow-hidden p-0">
           <!-- Secret Link Header -->
           <section
             class="relative"
@@ -281,13 +271,11 @@
         </div>
 
         <!-- Help Section with Card Styling -->
-        <!-- prettier-ignore-attribute class -->
         <section
           v-if="isAvailable && helpEnabled"
           aria-labelledby="section-help"
-          class="relative rounded-xl border border-gray-200/60
-          bg-white/60 p-4 shadow-sm backdrop-blur-sm sm:p-6
-          dark:border-gray-700/60 dark:bg-gray-800/60">
+          class="v14-card p-5 sm:p-6"
+          style="--d: 100ms">
           <NeedHelpModal>
             <template #content>
               <ReceiptFAQ

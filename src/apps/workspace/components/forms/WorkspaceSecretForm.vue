@@ -289,15 +289,10 @@
       class="space-y-6">
       <!-- Main Content Card -->
       <div
-        :class="[cornerClass]"
-        class="overflow-visible border border-gray-200/60
-          bg-gradient-to-br from-white to-gray-50/30
-          shadow-[0_4px_16px_rgb(0,0,0,0.08),0_1px_4px_rgb(0,0,0,0.06)]
-          backdrop-blur-sm
-          dark:border-gray-700/60 dark:from-slate-900 dark:to-slate-800/30
-          dark:shadow-[0_4px_16px_rgb(0,0,0,0.3),0_1px_4px_rgb(0,0,0,0.2)]">
+        class="v14-card overflow-visible p-0"
+        style="--d: 70ms">
         <!-- Content Section -->
-        <div class="p-6">
+        <div class="p-5 sm:p-6">
           <!-- Textarea for Create Link mode -->
           <div v-show="selectedAction === 'create-link'">
             <label
@@ -313,24 +308,14 @@
                 :disabled="isSubmitting"
                 @input="checkContentLength"
                 :maxlength="maxLength"
-                :class="[cornerClass]"
-                style="min-height: 280px; max-height: 500px"
+                style="min-height: 220px; max-height: 460px; background: var(--soft); border-color: var(--line-2); color: var(--ink)"
                 class="block w-full resize-none
-                  rounded-lg border border-gray-200/60 p-4
-                  font-mono text-base leading-relaxed
-                  text-gray-900 transition-all
-                  duration-300 placeholder:text-gray-400
-                  bg-white/80 backdrop-blur-sm
-                  hover:border-gray-300/80 hover:bg-white/90
-                  focus:border-blue-500/80 focus:bg-white
-                  focus:ring-4 focus:ring-blue-500/20
-                  disabled:bg-gray-50/80 disabled:text-gray-500
-                  dark:border-gray-700/60 dark:bg-slate-800/80
-                  dark:text-white dark:placeholder:text-gray-500
-                  dark:hover:border-gray-600/80 dark:hover:bg-slate-800/90
-                  dark:focus:border-blue-400/80 dark:focus:bg-slate-800
-                  dark:focus:ring-blue-400/20
-                  dark:disabled:bg-slate-900/50"
+                  rounded-[16px] border p-4
+                  font-mono text-sm leading-relaxed sm:text-base
+                  transition-all duration-200
+                  placeholder:opacity-60
+                  focus:outline-none
+                  disabled:opacity-50"
                 :placeholder="t('web.COMMON.secret_placeholder')"
                 aria-labelledby="workspaceSecretLabel">
               </textarea>
@@ -338,19 +323,14 @@
               <!-- Character Counter -->
               <div
                 v-if="showCounter"
-                class="pointer-events-none absolute bottom-4 right-4 flex
+                class="pointer-events-none absolute bottom-3.5 right-3.5 flex
                   select-none items-center gap-2
-                  rounded-full bg-white/95 px-3.5 py-1.5 text-sm
-                  shadow-[0_4px_12px_rgba(0,0,0,0.1),0_1px_3px_rgba(0,0,0,0.08)]
-                  backdrop-blur-md transition-all duration-300
-                  border border-gray-200/40
-                  dark:bg-gray-800/95 dark:border-gray-700/40
-                  dark:shadow-[0_4px_12px_rgba(0,0,0,0.3),0_1px_3px_rgba(0,0,0,0.2)]">
+                  rounded-full px-3 py-1 text-xs font-medium"
+                style="background: var(--card); border: 1px solid var(--line); color: var(--ink-2)">
                 <span
-                  :class="[statusColor, 'size-2.5 rounded-full shadow-sm']"
+                  :class="[statusColor, 'size-2 rounded-full']"
                   aria-hidden="true" ></span>
-                <span
-                  class="font-semibold text-gray-700 dark:text-gray-300 tabular-nums">
+                <span class="tabular-nums">
                   {{ formattedCharCount }} / {{ formattedMaxLength }}
                 </span>
               </div>
@@ -370,7 +350,8 @@
             class="mt-4">
             <label
               for="workspace-recipient"
-              class="mb-1 block font-brand text-sm text-gray-600 dark:text-gray-300">
+              class="mb-1.5 block text-xs font-medium"
+              style="color: var(--ink-2)">
               {{ t('web.COMMON.secret_recipient_address') || 'Email Recipient' }}
             </label>
             <div class="relative">
@@ -381,15 +362,8 @@
                 name="recipient[]"
                 autocomplete="email"
                 :placeholder="t('web.COMMON.email_placeholder')"
-                :class="[cornerClass]"
-                class="w-full border border-gray-200/60 bg-white/80 backdrop-blur-sm
-                  py-2.5 pl-4 pr-4 text-sm text-gray-900 placeholder:text-gray-400
-                  transition-colors duration-200
-                  hover:border-gray-300/80 hover:bg-white/90
-                  focus:border-blue-500/80 focus:bg-white focus:outline-none focus:ring-4 focus:ring-blue-500/20
-                  dark:border-gray-700/60 dark:bg-slate-800/80 dark:text-white dark:placeholder:text-gray-500
-                  dark:hover:border-gray-600/80 dark:hover:bg-slate-800/90
-                  dark:focus:border-blue-400/80 dark:focus:bg-slate-800 dark:focus:ring-blue-400/20"
+                style="background: var(--soft); border-color: var(--line-2); color: var(--ink)"
+                class="w-full rounded-[14px] border py-2.5 px-4 text-sm transition-colors duration-200 focus:outline-none"
                 @input="(e) => operations.updateField('recipient', (e.target as HTMLInputElement).value)" />
             </div>
           </div>
@@ -415,23 +389,17 @@
         </div>
 
         <!-- Actions Footer -->
-        <div class="border-t border-gray-200/50 dark:border-gray-700/50">
-          <div class="p-4 sm:p-6">
+        <div style="border-top: 1px solid var(--line)">
+          <div class="p-4 sm:px-6 sm:py-4">
             <!-- Main action row -->
-            <div
-              class="flex items-center justify-between gap-4">
-              <!-- Domain Context Indicator (sm+ only; on mobile it appears in the CTA button) -->
+            <div class="flex items-center justify-between gap-4">
+              <!-- Domain Context Indicator -->
               <div
                 v-if="isContextActive"
-                class="hidden items-center text-base font-brand sm:flex">
+                class="hidden items-center sm:flex">
                 <div
-                  class="inline-flex items-center gap-1.5 rounded-full px-3
-                    py-1.5 text-base font-medium transition-all duration-150"
-                  :class="
-                    currentContext.isCanonical
-                      ? 'bg-gray-100 text-gray-700 dark:bg-gray-700 dark:text-gray-300'
-                      : 'bg-brand-50 text-brand-700 dark:bg-brand-900/30 dark:text-brand-300'
-                  "
+                  class="v14-pill-tag h-8 px-3 text-xs"
+                  :class="currentContext.isCanonical ? '' : 'accent'"
                   role="status"
                   :aria-label="
                     t('web.LABELS.scope_indicator', {
@@ -445,9 +413,9 @@
                         ? 'user-circle'
                         : 'building-office'
                     "
-                    class="size-4"
+                    class="size-3.5"
                     aria-hidden="true" />
-                  <span class="max-w-[180px] truncate">
+                  <span class="max-w-[200px] truncate">
                     {{ currentContext.displayName }}
                   </span>
                 </div>

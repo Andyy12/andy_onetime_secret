@@ -70,6 +70,10 @@
     })
   );
 
+  const isSubpage = computed(
+    () => route.path !== '/dashboard' && route.path !== '/'
+  );
+
   const currentModuleLabel = computed(() => {
     const matched = modules.value.find((m) => m.match(route.path));
     if (matched) return t(matched.labelKey);
@@ -113,16 +117,16 @@
     <!-- Top Pill Bar Slot -->
     <slot name="topbar" :modules="modules" />
 
-    <!-- Context Bar (Route Breadcrumb + Org/Domain Scope Switchers) -->
+    <!-- Context Bar (shown on subpages so Overview goes straight into V14PageHead) -->
     <div
-      v-if="showContextBar"
+      v-if="showContextBar && isSubpage"
       class="v14-context-bar"
       data-testid="v14-context-bar">
       <nav class="v14-crumbs" aria-label="Breadcrumb">
         <router-link :to="isAuth ? '/dashboard' : '/'">
           {{ isAuth ? t('web.v14.nav_overview') : t('web.COMMON.title_home') }}
         </router-link>
-        <template v-if="currentModuleLabel && route.path !== '/dashboard' && route.path !== '/'">
+        <template v-if="currentModuleLabel">
           <V14Icon name="chevDown" :size="13" class="-rotate-90" />
           <strong>{{ currentModuleLabel }}</strong>
         </template>

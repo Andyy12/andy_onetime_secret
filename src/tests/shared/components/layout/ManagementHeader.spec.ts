@@ -12,7 +12,9 @@ vi.mock('@/shared/components/layout/MastHead.vue', () => ({
   default: {
     name: 'MastHead',
     template: `<div class="masthead" :data-display-masthead="displayMasthead" :data-display-navigation="displayNavigation">
+      <slot name="center-nav"></slot>
       <slot name="context-switchers"></slot>
+      <slot name="tools"></slot>
     </div>`,
     props: ['displayMasthead', 'displayNavigation', 'displayPrimaryNav', 'colonel', 'logo'],
   },
@@ -23,6 +25,23 @@ vi.mock('@/shared/components/navigation/ImprovedPrimaryNav.vue', () => ({
   default: {
     name: 'ImprovedPrimaryNav',
     template: '<nav class="primary-nav">Primary Navigation</nav>',
+  },
+}));
+
+// Mock V14 pill components
+vi.mock('@/shared/components/v14/V14TopNavPill.vue', () => ({
+  default: {
+    name: 'V14TopNavPill',
+    template: '<nav data-testid="v14-top-nav">V14 Top Nav</nav>',
+    props: ['modules'],
+  },
+}));
+
+vi.mock('@/shared/components/v14/V14TopToolsPill.vue', () => ({
+  default: {
+    name: 'V14TopToolsPill',
+    template: '<div data-testid="v14-top-tools">V14 Top Tools</div>',
+    props: ['authenticated'],
   },
 }));
 
@@ -192,21 +211,32 @@ describe('ManagementHeader', () => {
       expect(header.exists()).toBe(true);
     });
 
-    it('applies border and background classes to header', async () => {
+    it('applies full-width fluid container class to header for Dashboard v14 shell', async () => {
       wrapper = mountComponent();
       await nextTick();
 
       const header = wrapper.find('header');
-      expect(header.classes()).toContain('border-b');
-      expect(header.classes()).toContain('bg-white');
+      expect(header.classes()).toContain('w-full');
     });
 
-    it('uses max-w-4xl container for content', async () => {
-      wrapper = mountComponent();
+    it('renders V14 pill navigation and suppresses legacy ImprovedPrimaryNav when v14Modules are provided', async () => {
+      wrapper = mountComponent({
+        v14Modules: [
+          {
+            id: 'overview',
+            labelKey: 'web.COMMON.title_home',
+            to: '/dashboard',
+            icon: 'home',
+            group: 'primary',
+            topNav: true,
+          },
+        ],
+      });
       await nextTick();
 
-      const container = wrapper.find('.max-w-4xl');
-      expect(container.exists()).toBe(true);
+      expect(wrapper.find('[data-testid="v14-top-nav"]').exists()).toBe(true);
+      expect(wrapper.find('[data-testid="v14-top-tools"]').exists()).toBe(true);
+      expect(wrapper.find('.primary-nav').exists()).toBe(false);
     });
   });
 

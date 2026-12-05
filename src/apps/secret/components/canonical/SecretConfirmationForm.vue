@@ -62,7 +62,7 @@
 
 <template>
   <div
-    :class="['w-full', 'rounded-lg bg-white p-8 dark:bg-gray-800']"
+    class="v14-card w-full p-6 sm:p-8"
     role="region"
     :aria-labelledby="formHeadingId">
     <!-- Header section with title, status, and help link -->
@@ -186,11 +186,7 @@
       <button
         type="submit"
         :disabled="isSubmitting"
-        :class="[
-          'group flex w-full items-center justify-center gap-3 rounded-lg bg-brand-600 px-6 py-3.5 text-lg font-semibold text-white transition duration-150 ease-in-out',
-          'hover:bg-brand-700 focus:outline-none focus:ring-2 focus:ring-brand-500 focus:ring-offset-2',
-          'disabled:cursor-not-allowed disabled:opacity-60 dark:focus:ring-brand-400 dark:focus:ring-offset-gray-800',
-        ]"
+        class="v14-btn v14-btn--accent v14-btn--lg group w-full font-semibold disabled:cursor-not-allowed disabled:opacity-60"
         data-testid="secret-reveal-submit">
         <!-- Lock whose shackle lifts on hover: a hint of what the click does -->
         <svg

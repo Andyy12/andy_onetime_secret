@@ -72,7 +72,7 @@ export interface V14ModuleItem {
 
 export function buildV14Modules(ctx: V14ModuleContext): V14ModuleItem[] {
   if (!ctx.authenticated || ctx.awaitingMfa) {
-    return [
+    const guestItems: V14ModuleItem[] = [
       {
         id: 'home',
         labelKey: 'web.COMMON.title_home',
@@ -100,7 +100,8 @@ export function buildV14Modules(ctx: V14ModuleContext): V14ModuleItem[] {
         match: (p) => p.startsWith('/help'),
         visible: !ctx.isCustomDomain,
       },
-    ].filter((m) => m.visible);
+    ];
+    return guestItems.filter((m) => m.visible);
   }
 
   const items: V14ModuleItem[] = [

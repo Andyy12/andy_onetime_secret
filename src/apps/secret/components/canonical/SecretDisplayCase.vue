@@ -77,7 +77,7 @@
 </script>
 
 <template>
-  <BaseSecretDisplay>
+  <BaseSecretDisplay class="v14-card p-6 sm:p-8">
     <!-- Header section with title and help link -->
     <template #header>
       <!-- Unlock stage: one-shot (no loops); ends on an open lock -->
@@ -282,17 +282,10 @@
 
     <template #cta>
       <div class="mt-4">
-        <!-- prettier-ignore-attribute class -->
         <button
           @click="copySecretContent"
           :title="copyButtonText"
-          class="inline-flex items-center justify-center rounded-md
-            bg-brand-500 px-4 py-2.5 text-sm font-medium
-            text-brand-50 shadow-sm transition-colors duration-150 ease-in-out
-            hover:bg-brand-600 hover:shadow
-            focus:outline-none focus:ring-2 focus:ring-brand-500 focus:ring-offset-2
-            disabled:cursor-not-allowed disabled:opacity-50
-            dark:bg-brand-700 dark:text-brand-100 dark:hover:bg-brand-600"
+          class="v14-btn v14-btn--accent"
           :aria-label="copyButtonText"
           :aria-pressed="isCopied">
           <svg
@@ -370,15 +363,18 @@
   .reveal-shackle {
     transform-box: view-box;
     transform-origin: 16px 11px;
-    animation: shackle-open 450ms cubic-bezier(0.2, 0.7, 0.2, 1) 180ms 1 both;
+    transform: translateY(-3px) rotate(24deg);
+    animation: shackle-open 450ms cubic-bezier(0.2, 0.7, 0.2, 1) 180ms 1 backwards;
   }
 
   .reveal-ring {
-    animation: ring-burst 900ms cubic-bezier(0.2, 0.7, 0.2, 1) 300ms 1 both;
+    opacity: 0;
+    animation: ring-burst 900ms cubic-bezier(0.2, 0.7, 0.2, 1) 300ms 1 backwards;
   }
 
   .reveal-badge {
-    animation: badge-pop 650ms cubic-bezier(0.2, 0.7, 0.2, 1) 1 both;
+    box-shadow: 0 0 18px 0 rgb(54 215 183 / 0.15);
+    animation: badge-pop 650ms cubic-bezier(0.2, 0.7, 0.2, 1) 1 backwards;
   }
 
   @keyframes shackle-open {

@@ -32,16 +32,14 @@
 <template>
   <section
     v-if="isEnabled"
-    class="flex flex-col gap-4 rounded-lg border border-gray-200/70 bg-white/70 p-5 shadow-sm
-      backdrop-blur-sm dark:border-gray-700/60 dark:bg-slate-900/60 sm:flex-row sm:items-center
-      sm:justify-between"
+    class="v14-card flex flex-col gap-4 p-5 sm:flex-row sm:items-center sm:justify-between"
+    style="--d: 100ms"
     data-testid="incoming-callout">
-    <div class="flex items-start gap-3">
+    <div class="flex items-start gap-3.5">
       <span
-        class="flex size-10 shrink-0 items-center justify-center rounded-full bg-brand-50 text-brand-600
-          dark:bg-brand-400/10 dark:text-brand-400"
+        class="grid size-10 shrink-0 place-items-center rounded-full"
+        style="background: var(--acento-soft); color: var(--acento)"
         aria-hidden="true">
-        <!-- Inbox tray: something arrives for the team -->
         <svg
           viewBox="0 0 24 24"
           class="size-5"
@@ -55,10 +53,10 @@
         </svg>
       </span>
       <div>
-        <h2 class="font-brand text-sm font-semibold text-gray-900 dark:text-white">
+        <h2 class="font-brand text-sm font-semibold" style="color: var(--ink)">
           {{ t('web.incoming_callout.title') }}
         </h2>
-        <p class="mt-0.5 text-sm text-gray-600 dark:text-gray-400">
+        <p class="mt-0.5 text-xs leading-relaxed sm:text-sm" style="color: var(--muted)">
           {{ t('web.incoming_callout.body') }}
         </p>
       </div>
@@ -68,19 +66,14 @@
       <button
         v-if="authenticated"
         type="button"
-        class="rounded-md border border-gray-200 bg-white px-3 py-2 text-sm font-medium text-gray-700
-          shadow-sm transition hover:bg-gray-50 focus:outline-none focus-visible:ring-2
-          focus-visible:ring-brand-500 dark:border-gray-700 dark:bg-slate-800 dark:text-gray-200
-          dark:hover:bg-slate-700"
+        class="v14-btn"
         data-testid="incoming-copy-request-link"
         @click="copyRequestLink">
         {{ isCopied ? t('web.incoming_callout.link_copied') : t('web.incoming_callout.copy_link') }}
       </button>
       <router-link
         to="/incoming"
-        class="rounded-md bg-brand-600 px-3 py-2 text-sm font-medium text-white shadow-sm transition
-          hover:bg-brand-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-500
-          focus-visible:ring-offset-2 dark:focus-visible:ring-offset-gray-900"
+        class="v14-btn v14-btn--accent"
         data-testid="incoming-callout-link">
         {{ t('web.incoming_callout.send') }}
       </router-link>

@@ -24,14 +24,12 @@
 </script>
 
 <template>
-  <div class="container mx-auto max-w-2xl min-w-[320px] py-4">
-    <HomepageTaglines
-      v-if="!authenticated"
-      class="mb-6" />
+  <div class="mx-auto w-full max-w-2xl min-w-[320px] py-2">
+    <HomepageTaglines v-if="!authenticated" />
 
     <SecretForm
       v-if="ui?.enabled !== false"
-      class="mb-10"
+      class="mb-6"
       :with-recipient="false"
       :with-asterisk="true"
       :with-generate="true"
@@ -39,11 +37,10 @@
       :workspace-mode="localReceiptStore.workspaceMode" />
 
     <!-- "Send us a secret" entry point; renders only when /incoming is enabled -->
-    <IncomingCallout class="mb-10" />
+    <IncomingCallout class="mb-6" />
 
-    <!-- Space divider -->
-    <div class="mb-6"></div>
-
-    <RecentSecretsTable />
+    <div class="v14-card" style="--d: 140ms">
+      <RecentSecretsTable />
+    </div>
   </div>
 </template>

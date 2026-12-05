@@ -91,21 +91,25 @@ const { t } = useI18n();
         class="relative inline-block text-left">
         <MenuButton
           :disabled="disabled"
-          class="inline-flex items-center gap-1.5 rounded-md border border-gray-200 bg-white/80 px-2.5 py-1
-            text-xs font-medium text-gray-700 shadow-2xs transition
-            hover:border-brand-500 hover:text-brand-600
-            focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-500
-            disabled:cursor-not-allowed disabled:opacity-50
-            dark:border-gray-700 dark:bg-slate-800/80 dark:text-gray-300
-            dark:hover:border-brand-400 dark:hover:text-brand-400"
+          class="v14-btn v14-btn--sm"
           data-testid="template-menu-button">
-          <span aria-hidden="true">📋</span>
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            class="size-3.5"
+            aria-hidden="true">
+            <rect x="8" y="4" width="8" height="4" rx="1" />
+            <path d="M16 6h2a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h2" />
+          </svg>
           <span>{{ t('web.templates.label') }}</span>
           <svg
             xmlns="http://www.w3.org/2000/svg"
             viewBox="0 0 20 20"
             fill="currentColor"
-            class="size-4 text-gray-400"
+            class="size-3.5 opacity-60"
             aria-hidden="true">
             <path
               fill-rule="evenodd"
@@ -115,33 +119,23 @@ const { t } = useI18n();
         </MenuButton>
 
         <transition
-          enter-active-class="transition ease-out duration-100"
+          enter-active-class="transition ease-out duration-150"
           enter-from-class="transform opacity-0 scale-95"
           enter-to-class="transform opacity-100 scale-100"
-          leave-active-class="transition ease-in duration-75"
+          leave-active-class="transition ease-in duration-100"
           leave-from-class="transform opacity-100 scale-100"
           leave-to-class="transform opacity-0 scale-95">
           <MenuItems
-            class="absolute right-0 z-50 mt-1.5 w-60 origin-top-right rounded-lg bg-white py-1 shadow-lg
-              ring-1 ring-black/5 focus:outline-none
-              dark:bg-slate-800 dark:ring-gray-700/70">
+            class="v14-pop right-0 z-50 mt-2 w-60 focus:outline-none">
             <MenuItem
               v-for="template in SECRET_TEMPLATES"
               :key="template.id"
               v-slot="{ active }">
               <button
                 type="button"
-                :class="[
-                  active
-                    ? 'bg-brand-50 text-brand-700 dark:bg-brand-400/10 dark:text-brand-300'
-                    : 'text-gray-700 dark:text-gray-200',
-                ]"
-                class="flex w-full items-center gap-2.5 px-3 py-2 text-left text-sm"
+                :class="['v14-menu-item', active ? 'bg-black/5 dark:bg-white/5' : '']"
                 :data-testid="`template-${template.id}`"
                 @click="applyTemplate(template)">
-                <span
-                  class="w-5 text-center"
-                  aria-hidden="true">{{ template.emoji }}</span>
                 <span>{{ t(`web.templates.${template.id}`) }}</span>
               </button>
             </MenuItem>
@@ -149,63 +143,28 @@ const { t } = useI18n();
         </transition>
       </Menu>
     </div>
-    <!-- <div
-      id="textarea-focus-announcement"
-      aria-live="polite"
-      class="sr-only">
-      {{ t('web.COMMON.focus_is_now_in_the_main_text_area') }}
-    </div> -->
-    <!-- prettier-ignore-attribute class -->
+
     <textarea
       ref="textareaRef"
       v-model="content"
       :disabled="disabled"
       @input="checkContentLength"
       :maxlength="maxLength"
-      :class="[cornerClass]"
-      :style="{ minHeight: minHeight + 'px', maxHeight: maxHeight + 'px' }"
-      class="
-        block w-full resize-none
-        rounded-lg border border-gray-200/60 p-5
-        font-mono text-base leading-relaxed
-        text-gray-900 transition-all
-        duration-300 placeholder:text-gray-400
-        bg-white/80 backdrop-blur-sm
-        hover:border-gray-300/80 hover:bg-white/90
-        focus:border-blue-500/80 focus:bg-white
-        focus:ring-4 focus:ring-blue-500/20
-        disabled:bg-gray-50/80 disabled:text-gray-500
-        dark:border-gray-700/60 dark:bg-slate-800/80
-        dark:text-white dark:placeholder:text-gray-500
-        dark:hover:border-gray-600/80 dark:hover:bg-slate-800/90
-        dark:focus:border-blue-400/80 dark:focus:bg-slate-800
-        dark:focus:ring-blue-400/20
-        dark:disabled:bg-slate-900/50
-      "
+      :style="{ minHeight: minHeight + 'px', maxHeight: maxHeight + 'px', background: 'var(--soft)', borderColor: 'var(--line-2)', color: 'var(--ink)' }"
+      class="block w-full resize-none rounded-[16px] border p-4 font-mono text-sm leading-relaxed transition-all duration-200 placeholder:opacity-60 focus:outline-none disabled:opacity-50 sm:p-5 sm:text-base"
       :placeholder="t('web.COMMON.secret_placeholder')"
       :aria-label="t('web.secrets.enter_the_secret_content_here')"
       data-testid="secret-content-input">
     </textarea>
 
-    <!--
-      Generally speaking, v-if has higher toggle costs while v-show has higher
-      initial render costs. So prefer v-show if you need to toggle something
-      very often, and prefer v-if if the condition is unlikely to change at
-      runtime. -- https://vuejs.org/guide/essentials/conditional.html#v-if-vs-v-show
-    -->
-    <!-- prettier-ignore-attribute class -->
     <div
       v-if="showCounter"
-      class="pointer-events-none absolute bottom-4 right-4 flex select-none items-center gap-2
-        rounded-full bg-white/95 px-3.5 py-1.5 text-sm
-        shadow-[0_4px_12px_rgba(0,0,0,0.1),0_1px_3px_rgba(0,0,0,0.08)]
-        backdrop-blur-md transition-all duration-300 border border-gray-200/40
-        dark:bg-gray-800/95 dark:border-gray-700/40
-        dark:shadow-[0_4px_12px_rgba(0,0,0,0.3),0_1px_3px_rgba(0,0,0,0.2)]">
+      class="pointer-events-none absolute bottom-3.5 right-3.5 flex select-none items-center gap-2 rounded-full px-3 py-1 text-xs font-medium"
+      style="background: var(--card); border: 1px solid var(--line); color: var(--ink-2)">
       <span
-        :class="[statusColor, 'size-2.5 rounded-full shadow-sm']"
+        :class="[statusColor, 'size-2 rounded-full']"
         aria-hidden="true"></span>
-      <span class="font-semibold text-gray-700 dark:text-gray-300 tabular-nums">
+      <span class="tabular-nums">
         {{ formattedCharCount }} / {{ formattedMaxLength }}
       </span>
     </div>

@@ -45,7 +45,7 @@
     </MastHead>
 
     <div
-      v-if="authenticated && displayNavigation && displayPrimaryNav"
+      v-if="!v14Modules && authenticated && displayNavigation && displayPrimaryNav"
       class="hidden md:block">
       <ImprovedPrimaryNav />
     </div>

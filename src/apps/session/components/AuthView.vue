@@ -92,93 +92,81 @@
 </script>
 
 <template>
-  <div
-    class="relative flex min-h-screen items-start justify-center overflow-hidden bg-gray-50 px-4 pt-12 dark:bg-gray-900 sm:px-6 sm:pt-16 lg:px-8">
-    <!-- Background Icon -->
-    <div v-if="!hideBackgroundIcon" class="pointer-events-none fixed inset-0 overflow-hidden opacity-5 dark:opacity-5 blur-md">
-      <OIcon
-        v-if="backgroundIcon && backgroundIcon.collection && backgroundIcon.name"
-        :collection="backgroundIcon.collection"
-        :name="backgroundIcon.name"
-        class="absolute left-1/2 top-0 h-auto w-full -translate-x-1/2 translate-y-[120%] scale-[9] transform-cpu object-cover object-center backdrop-invert"
-        aria-hidden="true" />
-    </div>
-
-    <!-- Page Title -->
-    <div class="relative z-10 w-full min-w-[320px] max-w-md space-y-12">
-      <!-- Title Icon / Logo -->
+  <div class="relative flex w-full flex-1 items-start justify-center px-2 pt-4 pb-8 sm:px-6 sm:pt-8">
+    <div class="relative z-10 w-full min-w-[320px] max-w-md space-y-7">
+      <!-- Title Icon / Custom Domain Logo -->
       <div
         v-if="!omitIcon"
         class="flex flex-col items-center"
-        :class="{ 'invisible': hideIcon }">
+        :class="{ invisible: hideIcon }">
         <RouterLink
           to="/"
           class="group"
           :aria-label="t('web.layout.return_to_home_page')">
-          <div class="relative">
-            <!-- Custom logo (for branded/custom domain pages) -->
-            <template v-if="titleLogo">
-              <img
-                :src="titleLogo"
-                :alt="title ?? ''"
-                class="relative h-16 max-w-[200px] object-contain transition-transform duration-300 group-hover:scale-105" />
-            </template>
-            <!-- Default icon -->
-            <template v-else>
-              <!-- Subtle glow effect -->
-              <div class="absolute inset-0 rounded-full bg-brand-500/10 blur-xl transition-all duration-300 group-hover:bg-brand-500/20 dark:bg-brand-400/10 dark:group-hover:bg-brand-400/20"></div>
-              <!-- Icon -->
+          <template v-if="titleLogo">
+            <img
+              :src="titleLogo"
+              :alt="title ?? ''"
+              class="h-14 max-w-[200px] object-contain transition-transform duration-300 group-hover:scale-105" />
+          </template>
+          <template v-else>
+            <div
+              class="grid size-16 place-items-center rounded-[20px] transition-transform duration-300 group-hover:scale-105"
+              style="background: var(--acento-soft); color: var(--acento); border: 1px solid color-mix(in srgb, var(--acento) 22%, var(--line))">
               <OIcon
                 v-if="iconToShow && iconToShow.collection && iconToShow.name"
                 :collection="iconToShow.collection"
                 :name="iconToShow.name"
-                size="32"
-                class="relative size-24 transition-transform duration-300 group-hover:scale-105 text-brand-600 dark:text-brand-400"
+                size="8"
+                class="size-8"
                 aria-hidden="true" />
-            </template>
-          </div>
+            </div>
+          </template>
         </RouterLink>
       </div>
 
       <!-- Title Text -->
-      <div class="space-y-3 text-center">
+      <div class="space-y-2 text-center">
         <h1
           :id="headingId"
           v-if="withHeading"
-          class="text-3xl font-bold tracking-tight text-gray-900 dark:text-white">
+          class="font-brand text-2xl font-semibold tracking-tight sm:text-3xl"
+          style="color: var(--ink)">
           {{ heading }}
         </h1>
         <p
-          v-if="withSubheading"
-          class="flex items-center justify-center text-sm text-gray-600 dark:text-gray-400">
-          <span
-            v-if="jurisdictionStore.enabled"
-            class="mr-1">
+          v-if="withSubheading && jurisdictionStore.enabled"
+          class="flex items-center justify-center text-xs sm:text-sm"
+          style="color: var(--muted)">
+          <span class="mr-1">
             {{ t('web.regions.serving_you_from_the') }}:
-            <span class="font-medium text-gray-700 dark:text-gray-300">{{ currentJurisdiction.display_name }}</span>
+            <span class="font-medium" style="color: var(--ink-2)">{{ currentJurisdiction.display_name }}</span>
           </span>
         </p>
       </div>
 
-      <!-- Form Card -->
+      <!-- Form Card in Dashboard v14 .v14-card -->
       <div
         role="region"
         :aria-labelledby="headingId"
-        class="rounded-lg border border-gray-200 bg-white p-6 shadow-md dark:border-gray-700 dark:bg-gray-800">
+        class="v14-card p-6 sm:p-8"
+        style="--d: 60ms">
         <slot name="form"></slot>
       </div>
 
       <!-- Footer -->
-      <div class="space-y-6 text-center">
+      <div class="space-y-5 text-center">
         <div class="text-sm">
           <slot name="footer"></slot>
         </div>
 
-        <!-- Subtle home link for escape route -->
-        <div v-if="showReturnHome" class="border-t border-gray-200 pt-6 dark:border-gray-700">
+        <div
+          v-if="showReturnHome"
+          class="pt-5"
+          style="border-top: 1px solid var(--line)">
           <RouterLink
             to="/"
-            class="inline-flex items-center text-sm text-gray-500 transition-colors duration-200 hover:text-gray-700 dark:text-gray-400 dark:hover:text-gray-300"
+            class="v14-btn v14-btn--sm"
             :aria-label="t('web.layout.return_to_home_page')">
             <span>{{ t('web.layout.return_home') }}</span>
           </RouterLink>

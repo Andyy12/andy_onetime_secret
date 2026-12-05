@@ -168,7 +168,7 @@
         ]
       : [];
 
-    const recentReceipts: PaletteEntry[] = (localReceiptStore.recentReceipts ?? [])
+    const recentReceipts: PaletteEntry[] = (localReceiptStore.localReceipts ?? [])
       .slice(0, 5)
       .map((rec) => ({
         key: `rec-${rec.id}`,

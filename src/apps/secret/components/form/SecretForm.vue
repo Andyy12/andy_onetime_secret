@@ -170,7 +170,7 @@
   // visible here.
   const QUICK_TTLS = [3600, 86400, 604800]; // 1 hour, 1 day, 7 days
   const quickTtlOptions = computed(() => {
-    const options = lifetimeOptions.value;
+    const options = lifetimeOptions.value ?? [];
     let quick = options.filter((option) => QUICK_TTLS.includes(option.value));
     if (quick.length < 2) quick = options.slice(-3);
     const current = options.find((option) => option.value === form.ttl);
@@ -269,25 +269,17 @@
       -->
       <div
         ref="div1"
-        class="overflow-visible rounded-lg border border-gray-200/50
-          bg-gradient-to-br from-white to-gray-50/30
-          shadow-[0_8px_30px_rgb(0,0,0,0.12),0_2px_8px_rgb(0,0,0,0.08)]
-          backdrop-blur-sm
-          dark:border-gray-700/50 dark:from-slate-900 dark:to-slate-800/30
-          dark:shadow-[0_8px_30px_rgb(0,0,0,0.4),0_2px_8px_rgb(0,0,0,0.3)]">
+        class="v14-card overflow-visible p-0"
+        style="--d: 60ms">
         <!-- Main Content Section -->
-        <div class="p-8">
-          <!--
-            Mode selector: the first choice a visitor makes. It used to live in
-            the submit button's dropdown at the bottom of the card, where it was
-            easy to miss.
-          -->
+        <div class="p-6 sm:p-8">
+          <!-- Mode selector in Dashboard v14 segmented pill style -->
           <div
             v-if="props.withGenerate"
             role="radiogroup"
             :aria-label="t('web.LABELS.create_link_short') + ' / ' + t('web.COMMON.button_generate_secret_short')"
-            class="mb-6 grid grid-cols-2 gap-1 rounded-xl border border-gray-200/60 bg-gray-100/70 p-1
-              dark:border-gray-700/60 dark:bg-slate-800/70"
+            class="mb-6 grid grid-cols-2 gap-1 rounded-full p-1"
+            style="background: var(--soft); border: 1px solid var(--line)"
             data-testid="secret-mode-selector">
             <button
               v-for="mode in modeOptions"
@@ -296,16 +288,12 @@
               role="radio"
               :aria-checked="selectedAction === mode.value"
               :class="[
-                'flex items-center justify-center gap-2 rounded-lg px-3 py-2.5 font-brand text-sm font-semibold',
-                'transition-all duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-slate-900',
-                selectedAction === mode.value
-                  ? 'bg-white shadow-sm dark:bg-slate-900'
-                  : 'text-gray-500 hover:text-gray-800 dark:text-gray-400 dark:hover:text-gray-200',
+                'flex h-10 items-center justify-center gap-2 rounded-full px-4 text-sm font-medium transition-all duration-200 focus:outline-none',
               ]"
               :style="
                 selectedAction === mode.value
-                  ? { color: primaryColor, '--tw-ring-color': primaryColor }
-                  : { '--tw-ring-color': primaryColor }
+                  ? { background: 'var(--solid)', color: 'var(--on-solid)' }
+                  : { color: 'var(--muted)' }
               "
               :data-testid="`secret-mode-${mode.value}`"
               @click="selectedAction = mode.value">
@@ -345,13 +333,14 @@
               @update:password="(val) => (generatedPassword = val)" />
           </div>
 
-          <!-- Expiry quick picks: the one option most people change -->
+          <!-- Expiry quick picks: Dashboard v14 solid active pill chips -->
           <div
             v-if="props.withExpiry && quickTtlOptions.length > 0"
             class="mt-6">
             <span
               :id="`${lifetimeId}-quick`"
-              class="mb-2 block font-brand text-sm text-gray-600 dark:text-gray-300">
+              class="mb-2 block text-xs font-medium"
+              style="color: var(--ink-2)">
               {{ t('web.LABELS.expiration_time') || 'Secret Expiration' }}
             </span>
             <div
@@ -365,19 +354,11 @@
                 type="button"
                 role="radio"
                 :aria-checked="form.ttl === option.value"
-                :class="[
-                  cornerClass,
-                  'border px-4 py-2 text-sm font-medium transition-all duration-200',
-                  'focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-slate-900',
-                  form.ttl === option.value
-                    ? 'bg-white shadow-sm dark:bg-slate-900'
-                    : `border-gray-200/60 bg-white/60 text-gray-600 hover:border-gray-300 hover:text-gray-900
-                       dark:border-gray-700/60 dark:bg-slate-800/60 dark:text-gray-300 dark:hover:border-gray-600 dark:hover:text-white`,
-                ]"
+                class="h-9 rounded-full px-4 text-xs font-medium transition-all duration-200 focus:outline-none"
                 :style="
                   form.ttl === option.value
-                    ? { color: primaryColor, borderColor: primaryColor, '--tw-ring-color': primaryColor }
-                    : { '--tw-ring-color': primaryColor }
+                    ? { background: 'var(--solid)', color: 'var(--on-solid)' }
+                    : { background: 'var(--soft)', color: 'var(--ink-2)', border: '1px solid var(--line)' }
                 "
                 :data-testid="`secret-ttl-quick-${option.value}`"
                 @click="updateTtl(option.value)">
@@ -603,14 +584,7 @@
                     ? 'border-red-500/50 focus:border-red-500 focus:ring-red-500/20'
                     : '',
                 ]"
-                class="w-full border border-gray-200/60 bg-white/80 backdrop-blur-sm
-                  py-2.5 pl-10 pr-4 text-sm text-gray-900 placeholder:text-gray-400
-                  transition-colors duration-200
-                  hover:border-gray-300/80 hover:bg-white/90
-                  focus:border-blue-500/80 focus:bg-white focus:outline-none focus:ring-4 focus:ring-blue-500/20
-                  dark:border-gray-700/60 dark:bg-slate-800/80 dark:text-white dark:placeholder:text-gray-500
-                  dark:hover:border-gray-600/80 dark:hover:bg-slate-800/90
-                  dark:focus:border-blue-400/80 dark:focus:bg-slate-800 dark:focus:ring-blue-400/20"
+                class="v14-field w-full py-2.5 pl-10 pr-4 text-sm"
                 @input="(e) => updateRecipient((e.target as HTMLInputElement).value)"
                 data-testid="secret-recipient-input" />
             </div>
@@ -624,7 +598,7 @@
             <!-- Domain Context Indicator -->
             <div
               v-if="showDomainContext"
-              class="mb-3 flex items-center gap-2 text-sm">
+              class="order-1 mb-3 flex items-center gap-2 text-sm">
               <span class="text-gray-600 dark:text-gray-400">
                 {{ t('web.LABELS.creating_links_for') }}
               </span>
@@ -688,19 +662,17 @@
           </div>
         </div>
 
-        <!-- Pro tip Section -->
+        <!-- Pro tip Section (clean token surface, no decorative blur orb) -->
         <div
           v-if="showProTip"
-          class="relative flex items-start gap-3 overflow-hidden rounded-b-lg bg-gradient-to-r from-brandcomp-50/90 to-brandcomp-100/60 p-5 backdrop-blur-sm dark:from-brandcomp-900/30 dark:to-brandcomp-800/20">
-          <!-- Decorative blur orb -->
-          <div
-            class="pointer-events-none absolute -bottom-8 -right-8 size-24 rounded-full bg-brandcomp-200/40 blur-2xl dark:bg-brandcomp-700/30"
-            aria-hidden="true"></div>
+          class="flex items-start gap-3 rounded-b-[22px] px-6 py-4 sm:px-8"
+          style="background: var(--soft); border-top: 1px solid var(--line)">
           <OIcon
             collection="heroicons"
             name="information-circle"
-            class="relative z-10 mt-0.5 size-5 shrink-0 text-brandcomp-600 dark:text-brandcomp-500" />
-          <p class="relative z-10 text-sm text-brandcomp-700 dark:text-brandcomp-300">
+            class="mt-0.5 size-4 shrink-0"
+            style="color: var(--acento)" />
+          <p class="text-xs leading-relaxed" style="color: var(--muted)">
             {{ t('web.homepage.protip1') }}
           </p>
         </div>

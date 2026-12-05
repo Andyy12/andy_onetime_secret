@@ -167,64 +167,60 @@
 </template>
 
 <style>
-  /* Dark mode overrides for Approximated DNS widget */
-  .dark .apxdnswidget {
-    --text-color: #e5e7eb;
-    --light-text-color: #9ca3af;
-    --link-text-color: #60a5fa;
+  /* Token-based overrides for Approximated DNS widget (Light & Dark) */
+  .apxdnswidget {
+    --text-color: var(--ink);
+    --light-text-color: var(--muted);
+    --link-text-color: var(--acento);
     --main-bg-color: transparent;
-    --shaded-bg-color: #1f2937;
-    --shaded-border: 1px solid #374151;
-    --button-bg-color: #3b82f6;
-    --button-text-color: #ffffff;
-    --border-color: #374151;
+    --shaded-bg-color: var(--soft);
+    --shaded-border: 1px solid var(--line);
+    --button-bg-color: var(--marca-teal);
+    --button-text-color: var(--color-on-brand, #ffffff);
+    --border-color: var(--line);
   }
 
-  /* Ensure all widget inputs match dark mode */
-  .dark .apxdnswidget input,
-  .dark .apxdnswidget textarea {
-    background-color: #374151;
-    border-color: #4b5563;
-    color: #f3f4f6;
+  .apxdnswidget input,
+  .apxdnswidget textarea {
+    background-color: var(--soft);
+    border-color: var(--line-2);
+    color: var(--ink);
   }
 
-  .dark .apxdnswidget input:focus,
-  .dark .apxdnswidget textarea:focus {
-    border-color: #3b82f6;
+  .apxdnswidget input:focus,
+  .apxdnswidget textarea:focus {
+    border-color: var(--acento);
   }
 
-  /* Read-only copy fields (the instruction values) */
-  .dark .apxdnswidget .apxdns-input-copy-container input {
-    background-color: #1f2937;
-    border-color: #374151;
-    color: #f3f4f6;
+  .apxdnswidget .apxdns-input-copy-container input {
+    background-color: var(--soft);
+    border-color: var(--line);
+    color: var(--ink);
   }
 
-  /* Copy button styling */
-  .dark .apxdnswidget .apxdns-copy-button {
-    background-color: #3b82f6;
+  .apxdnswidget .apxdns-copy-button {
+    background-color: var(--marca-teal);
     color: #ffffff;
   }
 
-  .dark .apxdnswidget .apxdns-button {
-    background-color: #3b82f6;
-    border-color: #3b82f6;
+  .apxdnswidget .apxdns-button {
+    background-color: var(--marca-teal);
+    border-color: var(--marca-teal);
+    border-radius: 999px;
   }
 
-  .dark .apxdnswidget .apxdns-button:hover {
-    background-color: #2563eb;
-    border-color: #2563eb;
+  .apxdnswidget .apxdns-button:hover {
+    background-color: var(--marca-teal-profundo);
+    border-color: var(--marca-teal-profundo);
   }
 
-  /* Record display values */
-  .dark .apxdnswidget .apxdns-domainconnect-record-display-host-value,
-  .dark .apxdnswidget .apxdns-domainconnect-record-display-value-value,
-  .dark .apxdnswidget .apxdns-domainconnect-record-display-ttl-value {
-    background-color: #1f2937;
-    color: #f3f4f6;
+  .apxdnswidget .apxdns-domainconnect-record-display-host-value,
+  .apxdnswidget .apxdns-domainconnect-record-display-value-value,
+  .apxdnswidget .apxdns-domainconnect-record-display-ttl-value {
+    background-color: var(--soft);
+    color: var(--ink);
   }
 
-  /* Widget container styling */
   .dns-widget-container {
     margin-top: 1.5rem;
   }

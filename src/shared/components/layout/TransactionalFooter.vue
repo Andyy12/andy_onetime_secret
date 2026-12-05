@@ -58,7 +58,7 @@
       <div
         class="flex flex-col-reverse items-center justify-between gap-4 md:flex-row"
         :class="
-          displayFooterLinks && ui?.footer_links?.enabled
+          displayFooterLinks && ui?.footer_links?.enabled && (ui?.footer_links?.groups?.length ?? 0) > 0
             ? 'mt-6 border-t pt-6'
             : ''
         "

@@ -193,6 +193,8 @@ export function animateTextNodeNumber(
   const reduced =
     typeof window === 'undefined' ||
     typeof requestAnimationFrame === 'undefined' ||
+    reduceMotion.value ||
+    readStoredReduceMotion() ||
     !!window.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches ||
     (typeof document !== 'undefined' && document.documentElement.dataset.motion === 'reduced');
 

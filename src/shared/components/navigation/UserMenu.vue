@@ -352,7 +352,7 @@
     <div
       v-if="isOpen"
       data-testid="user-menu-dropdown"
-      class="v14-pop w-72"
+      class="v14-pop w-80"
       role="menu"
       :aria-label="t('web.COMMON.user_menu')">
       <!-- User Info Card -->

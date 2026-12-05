@@ -34,10 +34,10 @@
   <div>
     <label
       :for="inputId"
-      class="mb-1 block font-brand text-sm text-gray-600 dark:text-gray-300">
+      class="mb-1.5 block text-xs font-medium"
+      style="color: var(--ink-2)">
       {{ t('web.secrets.title_label') }}
     </label>
-    <!-- prettier-ignore-attribute class -->
     <input
       :id="inputId"
       v-model="title"
@@ -48,20 +48,13 @@
       :disabled="disabled"
       :placeholder="t('web.secrets.title_placeholder')"
       :aria-describedby="helpId"
-      :class="[cornerClass]"
-      class="w-full border border-gray-200/60 bg-white/80 backdrop-blur-sm
-        px-4 py-2.5 text-sm text-gray-900 placeholder:text-gray-400
-        transition-colors duration-200
-        hover:border-gray-300/80 hover:bg-white/90
-        focus:border-brand-500/80 focus:bg-white focus:outline-none focus:ring-4 focus:ring-brand-500/20
-        disabled:cursor-not-allowed disabled:opacity-50
-        dark:border-gray-700/60 dark:bg-slate-800/80 dark:text-white dark:placeholder:text-gray-500
-        dark:hover:border-gray-600/80 dark:hover:bg-slate-800/90
-        dark:focus:border-brand-400/80 dark:focus:bg-slate-800 dark:focus:ring-brand-400/20"
+      style="background: var(--soft); border-color: var(--line-2); color: var(--ink)"
+      class="w-full rounded-[14px] border px-4 py-2.5 text-sm transition-colors duration-200 placeholder:opacity-60 focus:outline-none disabled:cursor-not-allowed disabled:opacity-50"
       data-testid="secret-title-input" />
     <p
       :id="helpId"
-      class="mt-1 text-xs text-gray-500 dark:text-gray-400">
+      class="mt-1 text-xs"
+      style="color: var(--muted)">
       {{ t('web.secrets.title_help') }}
     </p>
   </div>

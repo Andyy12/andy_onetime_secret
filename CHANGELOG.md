@@ -7,6 +7,26 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [0.29.0] - 2026-12-05
+
+### Added
+- **Dashboard v14 visual architecture with GoDatalize identity**:
+  - Role and brand token system (`--page`, `--shell`, `--card`, `--soft*`, `--line*`, `--ink*`, `--solid`, `--acento*` / `--accent*`, `--marca-*`, `--g-*`, `--good*`, `--warn*`, `--bad*`, radii, shadows) in `src/assets/v14-design.css` and `src/assets/style.css`, derived from GoDatalize Teal «Señal» (`#0A7F6C` light / `#36D7B7` dark), Ámbar «Decisión» (`#B45309` / `#FFB547`), and ink neutrals (`#0A0E14` / `#121823`).
+  - **3-way theme selector (Claro / Oscuro / «El del PC»)** in `src/shared/composables/useTheme.ts` defaulting to `'auto'` (live OS `prefers-color-scheme` sync), available in the Side Rail, User Menu, Auth header, and Account Preferences, with liquid blob View Transition (`src/shared/utils/themeTransition.ts`) and `.theme-fade` fallback.
+  - **Pre-paint CSP-safe theme & motion initializer**: external synchronous `/dist/theme-init.js` (`src/public/web/theme-init.js`) loaded in `<head>` before stylesheets in `apps/web/core/templates/{index,admin,error}.rue` (zero inline `<script>`, zero `onclick=`).
+  - **Dashboard v14 Shell (`src/shared/components/v14/`)**:
+    - `V14Shell.vue`, `V14TopNavPill.vue`, `V14TopToolsPill.vue`, `V14SideRail.vue` (converts to a floating bottom pill dock at `<=720px`), `V14CommandPalette.vue` (`Ctrl+K` / `Cmd+K` search across modules, settings, and recent receipts), `V14PageHead.vue` (word-by-word heading reveal), `V14Segmented.vue` (sliding thumb tabs), `V14CountUp.vue` (safe text-node counter preserving child `<span>` elements and `es-CO` / `en-US` formats), and `V14Icon.vue`.
+    - Unified module registry in `src/shared/config/v14-navigation.ts` with `sessionStorage` indicator snapshot persistence across page changes.
+  - **Motion choreography & accessibility controls (`src/shared/composables/useMotion.ts`)**: session-once boot choreography (`sessionStorage`), staggered card/row entrances, `.v14-stat.hot` interactive radial Teal KPI strip on `/dashboard`, «Reducir movimiento» switch (`localStorage` `'godatalize-motion'` + `prefers-reduced-motion`), and «Repetir animación de inicio» action in User Menu and Settings.
+  - **Official Google SSO button (`SsoButton.vue`)**: official 4-color Google "G" mark and `.v14-sso-google` styling preserved across light and dark themes.
+  - **Dashboard v14 & CSP/theme regression suite**: `src/tests/v14/dashboard-v14.spec.ts` covering pre-paint `<head>` script order, zero inline handlers, 3-way theme persistence before View Transition, light/dark GoDatalize SVG switching, Google SSO colors, and safe text-node `CountUp`.
+
+### Changed
+- Redesigned Overview (`DashboardIndex.vue`), Recent (`DashboardRecent.vue`), Guest Homepage (`HomepageContent.vue`), Secret Composer (`SecretForm.vue`, `WorkspaceSecretForm.vue`, `SecretContentInputArea.vue`, `PrivacyOptionsBar.vue`, `SplitButton.vue`), Receipt & Reveal (`ShowReceipt.vue`, `SecretLink.vue`, `SecretConfirmationForm.vue`, `SecretDisplayCase.vue`), Account Settings (`SettingsLayout.vue`, `ProfileSettings.vue`, `GeneralTab.vue`), Auth (`AuthLayout.vue`, `AuthView.vue`), Admin `/colonel` (`AdminLayout.vue`), and floating `.v14-toast` notifications (`NotificationPill.vue`, `NotificationCard.vue`) to Dashboard v14 tokens and components.
+- Swept hardcoded hexes and legacy Tailwind slate/purple tints across components (`IncomingSuccess.vue`, `DnsWidget.vue`, `SuperFancyIconLink.vue`, `FancyIcon.vue`) to semantic tokens and `--g-RRGGBB` series variables, with `@media print` forced to light mode.
+
+---
+
 ## [0.28.0] - 2026-10-15
 
 ### Added

@@ -27,7 +27,7 @@
   const openPop = ref<'activity' | null>(null);
   const toolsRef = ref<HTMLElement | null>(null);
 
-  const recentItems = computed(() => (localReceiptStore.recentReceipts ?? []).slice(0, 5));
+  const recentItems = computed(() => (localReceiptStore.localReceipts ?? []).slice(0, 5));
   const hasRecent = computed(() => recentItems.value.length > 0);
 
   const toggleActivity = () => {

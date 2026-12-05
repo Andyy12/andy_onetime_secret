@@ -28,13 +28,38 @@ describe('useTheme', () => {
     expect(document.documentElement.classList.contains('dark')).toBe(true);
   });
 
-  it('defaults to dark when no preference is stored (GoDatalize brand)', async () => {
-    const { initializeTheme, isDarkMode, themePreference } = useTheme();
-    initializeTheme();
-    await nextTick();
-    expect(themePreference.value).toBe('dark');
-    expect(isDarkMode.value).toBe(true);
-    expect(document.documentElement.classList.contains('dark')).toBe(true);
+  it('defaults to "auto" («El del PC») and follows OS prefers-color-scheme live', async () => {
+    const original = window.matchMedia;
+    let changeHandler: ((e: MediaQueryListEvent) => void) | null = null;
+    const mqMock = {
+      matches: true,
+      addEventListener: vi.fn((ev: string, cb: (e: MediaQueryListEvent) => void) => {
+        if (ev === 'change') changeHandler = cb;
+      }),
+      removeEventListener: vi.fn(),
+    };
+    window.matchMedia = vi.fn().mockReturnValue(mqMock) as unknown as typeof window.matchMedia;
+
+    try {
+      const { initializeTheme, isDarkMode, themePreference } = useTheme();
+      initializeTheme();
+      await nextTick();
+
+      expect(themePreference.value).toBe('auto');
+      expect(isDarkMode.value).toBe(true);
+      expect(document.documentElement.classList.contains('dark')).toBe(true);
+      expect(document.documentElement.getAttribute('data-theme')).toBe('dark');
+
+      // Live OS switch from dark -> light updates immediately while in 'auto'
+      mqMock.matches = false;
+      changeHandler?.({ matches: false } as MediaQueryListEvent);
+      await nextTick();
+      expect(isDarkMode.value).toBe(false);
+      expect(document.documentElement.classList.contains('dark')).toBe(false);
+      expect(document.documentElement.getAttribute('data-theme')).toBe('light');
+    } finally {
+      window.matchMedia = original;
+    }
   });
 
   it('honours a stored light preference', async () => {
@@ -47,21 +72,23 @@ describe('useTheme', () => {
     expect(document.documentElement.classList.contains('dark')).toBe(false);
   });
 
-  it('toggles dark mode', async () => {
+  it('toggles dark mode and persists synchronously before View Transition', async () => {
+    localStorage.setItem('restMode', 'true');
     const { toggleDarkMode, isDarkMode, initializeTheme } = useTheme();
     initializeTheme();
     await nextTick();
 
     toggleDarkMode();
+    // Synchronous persistence check BEFORE nextTick / View Transition callback
+    expect(localStorage.getItem('restMode')).toBe('false');
     await nextTick();
     expect(isDarkMode.value).toBe(false);
-    expect(localStorage.getItem('restMode')).toBe('false');
     expect(document.documentElement.classList.contains('dark')).toBe(false);
 
     toggleDarkMode();
+    expect(localStorage.getItem('restMode')).toBe('true');
     await nextTick();
     expect(isDarkMode.value).toBe(true);
-    expect(localStorage.getItem('restMode')).toBe('true');
     expect(document.documentElement.classList.contains('dark')).toBe(true);
   });
 
@@ -84,11 +111,12 @@ describe('useTheme', () => {
   });
 
   it('calls theme change listeners on toggle', async () => {
+    localStorage.setItem('restMode', 'true');
     const { toggleDarkMode, onThemeChange } = useTheme();
     const listener = vi.fn();
     onThemeChange(listener);
 
-    // Starts dark (brand default), so the first toggle goes light.
+    // Starts dark from stored preference, so the first toggle goes light.
     toggleDarkMode();
     await nextTick();
     expect(listener).toHaveBeenCalledWith(false);

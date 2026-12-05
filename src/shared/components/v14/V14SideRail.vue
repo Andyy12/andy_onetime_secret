@@ -248,7 +248,7 @@
         class="v14-rail-btn"
         :style="{ '--i': 12 }"
         data-testid="rail-logout-btn"
-        @click="logout">
+        @click="() => logout()">
         <V14Icon name="logout" :size="20" />
       </button>
     </div>

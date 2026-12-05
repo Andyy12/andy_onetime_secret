@@ -171,25 +171,29 @@
       type="submit"
       data-testid="split-button-submit"
       :class="[
-        corners.leftCorner,
-        textColorClass,
-        leftButtonFocusClass,
-        'flex flex-1 items-center justify-center gap-2.5 px-5 py-3.5 text-lg font-semibold',
-        'transition-all duration-300 relative overflow-hidden group',
-        'focus:z-10 focus:outline-none focus:ring-4 focus:ring-offset-2 dark:focus:ring-offset-slate-900',
-        'hover:shadow-[0_8px_20px_-4px_var(--button-shadow-color)]',
-        'active:scale-[0.98]',
-        {
-          'cursor-not-allowed opacity-60 disabled:hover:opacity-70 dark:opacity-60': isMainButtonDisabled,
-        },
+        showDropdown ? 'rounded-l-full' : 'rounded-full',
+        'flex flex-1 items-center justify-center gap-2.5 px-6 py-3 text-sm font-semibold sm:text-base',
+        'transition-all duration-200 relative overflow-hidden group',
+        'focus:z-10 focus:outline-none',
+        isMainButtonDisabled
+          ? 'cursor-not-allowed'
+          : 'hover:-translate-y-0.5 active:scale-[0.98]',
       ]"
-      :style="{
-        backgroundColor: `${primaryColor}`,
-        borderColor: `${primaryColor}`,
-        '--tw-ring-color': ringColorStyle,
-        '--tw-ring-opacity': '0.2',
-        '--button-shadow-color': primaryColor || 'var(--color-brand-500)',
-      }"
+      :style="
+        isMainButtonDisabled
+          ? {
+              backgroundColor: 'var(--soft-2)',
+              color: 'var(--muted)',
+              borderColor: 'var(--line)',
+              '--button-shadow-color': primaryColor || 'var(--color-brand-500)',
+            }
+          : {
+              backgroundColor: primaryColor || 'var(--marca-teal)',
+              color: buttonTextLight === false ? '#0a0e14' : '#ffffff',
+              borderColor: primaryColor || 'var(--marca-teal)',
+              '--button-shadow-color': primaryColor || 'var(--color-brand-500)',
+            }
+      "
       :disabled="isMainButtonDisabled"
       :aria-label="buttonLabel">
       <!-- Gradient overlay for depth -->
@@ -265,26 +269,19 @@ ry="2" />
       </kbd>
     </button>
 
-    <!-- prettier-ignore-attribute class -->
     <button
       v-if="showDropdown"
       type="button"
       :class="[
-        corners.rightCorner,
-        textColorClass,
-        rightButtonFocusClass,
+        'rounded-r-full',
         'flex items-center justify-center relative overflow-hidden group',
-        'focus:z-10 focus:outline-none focus:ring-4 focus:ring-offset-2 dark:focus:ring-offset-slate-900',
-        'border-l p-3.5 transition-all duration-300',
-        'hover:opacity-100 hover:shadow-[0_8px_20px_-4px_var(--button-shadow-color)]',
-        'active:scale-[0.98]',
+        'focus:z-10 focus:outline-none',
+        'border-l px-3.5 py-3 transition-all duration-200 active:scale-[0.98]',
       ]"
       :style="{
-        backgroundColor: `${primaryColor}`,
-        borderColor: `${primaryColor}`,
-        '--tw-ring-color': ringColorStyle,
-        '--tw-ring-opacity': '0.2',
-        '--button-shadow-color': primaryColor || 'var(--color-brand-500)',
+        backgroundColor: primaryColor || 'var(--marca-teal)',
+        color: buttonTextLight === false ? '#0a0e14' : '#ffffff',
+        borderColor: 'rgba(255,255,255,0.22)',
       }"
       @click="handleDropdownToggle"
       data-testid="split-button-dropdown-toggle"
@@ -308,18 +305,10 @@ ry="2" />
       </svg>
     </button>
 
-    <!-- prettier-ignore-attribute class -->
     <div
       v-if="showDropdown && isDropdownOpen"
       id="split-button-dropdown"
-      :class="cornerClass"
-      class="absolute right-0 top-full z-10 mt-2 w-52
-        bg-white/95 backdrop-blur-md
-        shadow-[0_8px_30px_rgba(0,0,0,0.12),0_2px_8px_rgba(0,0,0,0.08)]
-        border border-gray-200/50
-        dark:bg-gray-800/95 dark:border-gray-700/50
-        dark:shadow-[0_8px_30px_rgba(0,0,0,0.4),0_2px_8px_rgba(0,0,0,0.2)]
-        animate-[fadeSlideIn_0.2s_ease-out]">
+      class="v14-pop right-0 top-full z-20 mt-2 w-56">
       <!-- prettier-ignore-attribute class -->
       <button
         type="button"

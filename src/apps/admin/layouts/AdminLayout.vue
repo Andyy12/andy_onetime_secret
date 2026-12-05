@@ -196,7 +196,7 @@
               class="hidden items-center gap-1 rounded-full p-1 sm:flex"
               style="background: var(--soft)"
               role="group"
-              :aria-label="t('web.v14.theme_section')">
+              :aria-label="t('web.COMMON.theme')">
               <button
                 type="button"
                 class="inline-flex h-7 items-center gap-1 rounded-full px-2.5 text-xs font-medium transition-colors"

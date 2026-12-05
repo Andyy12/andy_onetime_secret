@@ -84,19 +84,23 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <div class="mt-6" role="group">
+  <div class="mt-3" role="group">
     <!-- No secrets state -->
     <div
       v-if="!hasSecrets"
-      class="flex flex-col items-center justify-center rounded-xl border border-gray-200
-        bg-gray-50/50 py-10 dark:border-gray-700/50 dark:bg-slate-800/20"
+      class="flex flex-col items-center justify-center rounded-[18px] py-10 px-4 text-center"
+      style="background: var(--soft); border: 1px solid var(--line)"
       role="status">
-      <OIcon
-        collection="heroicons"
-        name="document-text"
-        class="mb-3 size-12 text-gray-300 dark:text-gray-600"
-        aria-hidden="true" />
-      <p class="text-sm text-gray-500 dark:text-gray-400">
+      <span
+        class="mb-3 grid size-11 place-items-center rounded-full"
+        style="background: var(--card); color: var(--muted); border: 1px solid var(--line)">
+        <OIcon
+          collection="heroicons"
+          name="document-text"
+          class="size-5"
+          aria-hidden="true" />
+      </span>
+      <p class="text-sm font-medium" style="color: var(--muted)">
         {{ t('web.dashboard.title_no_recent_secrets') }}
       </p>
     </div>
@@ -104,8 +108,8 @@ onBeforeUnmount(() => {
     <!-- Timeline list with secrets -->
     <div
       v-else
-      class="flow-root rounded-lg border border-gray-200/60 bg-white/60 p-4 shadow-sm backdrop-blur-sm
-        dark:border-gray-700/60 dark:bg-gray-800/60 sm:p-6"
+      class="flow-root rounded-[18px] p-4 sm:p-5"
+      style="background: var(--soft); border: 1px solid var(--line)"
       :aria-labelledby="ariaLabelledBy">
       <span class="sr-only">{{ t('web.LABELS.caption_recent_secrets') }}</span>
 

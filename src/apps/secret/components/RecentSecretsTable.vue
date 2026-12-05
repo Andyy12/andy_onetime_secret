@@ -110,55 +110,60 @@
 <template>
   <section
     aria-labelledby="recent-secrets-heading"
-    class="pb-8">
-    <div class="mb-4 flex items-center justify-between">
+    class="pb-2">
+    <div class="mb-4 flex flex-wrap items-center justify-between gap-3">
       <div>
         <h2
           id="recent-secrets-heading"
-          class="text-lg font-medium text-gray-600 dark:text-gray-300">
+          class="font-brand text-base font-semibold tracking-tight"
+          style="color: var(--ink)">
           {{ t('web.LABELS.receipts') }}
         </h2>
         <p
           v-if="scopeDescription"
-          class="text-sm text-gray-500 dark:text-gray-400">
+          class="mt-0.5 text-xs"
+          style="color: var(--muted)">
           {{ scopeDescription }}
         </p>
       </div>
 
       <div class="flex items-center gap-3">
-        <!-- Workspace mode toggle (hideable via prop for dashboard chip control) -->
+        <!-- Workspace mode toggle using Dashboard v14 switch -->
         <template v-if="props.showWorkspaceModeToggle">
           <label
-            class="flex cursor-pointer items-center gap-2"
+            class="flex cursor-pointer items-center gap-2 select-none"
             :title="t('web.secrets.workspace_mode_description')">
             <input
               type="checkbox"
               :checked="workspaceMode"
-              @change="toggleWorkspaceMode()"
-              class="size-4 rounded border-gray-300 text-brand-600 focus:ring-brand-500 dark:border-gray-600 dark:bg-gray-700" />
-            <span class="text-sm text-gray-600 dark:text-gray-300">
+              class="sr-only"
+              @change="toggleWorkspaceMode()" />
+            <span :class="['v14-toggle scale-90', workspaceMode ? 'on' : '']" aria-hidden="true">
+              <i />
+            </span>
+            <span class="text-xs font-medium" style="color: var(--ink-2)">
               {{ t('web.secrets.workspace_mode') }}
             </span>
           </label>
 
           <span
             v-if="hasRecords"
-            class="text-gray-300 dark:text-gray-600"
-            >|</span
-          >
+            style="color: var(--line-2)">
+            |
+          </span>
         </template>
 
         <span
           v-if="hasRecords"
-          class="text-sm text-gray-500 dark:text-gray-400">
+          class="v14-pill-tag">
           {{ t('web.LABELS.items_count', { count: records.length }) }}
         </span>
         <button
           v-if="hasRecords && !isAuthenticated"
-          @click="dismissAllRecents"
-          class="rounded p-1.5 text-gray-500 hover:bg-gray-100 hover:text-gray-700 dark:text-gray-400 dark:hover:bg-gray-800 dark:hover:text-gray-200"
+          type="button"
+          class="v14-btn v14-btn--sm px-2"
           :aria-label="t('web.LABELS.dismiss')"
-          type="button">
+          @click="dismissAllRecents">
           <svg
             xmlns="http://www.w3.org/2000/svg"
             class="size-4"

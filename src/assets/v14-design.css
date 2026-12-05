@@ -191,10 +191,17 @@ html.theme-fade *::after {
 [data-motion='reduced'] *,
 [data-motion='reduced'] *::before,
 [data-motion='reduced'] *::after {
-  animation-duration: 0.01ms !important;
-  animation-delay: 0ms !important;
-  animation-iteration-count: 1 !important;
-  transition-duration: 0.01ms !important;
+  animation: none !important;
+  transition: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root:not([data-motion='normal']) *,
+  :root:not([data-motion='normal']) *::before,
+  :root:not([data-motion='normal']) *::after {
+    animation: none !important;
+    transition: none !important;
+  }
 }
 
 /* ==========================================================================
@@ -716,11 +723,11 @@ html.theme-fade *::after {
     position: sticky;
     top: 20px;
     align-self: start;
-    min-height: calc(100vh - 180px);
-    max-height: 880px;
+    min-height: min(640px, calc(100vh - 170px));
+    max-height: calc(100vh - 40px);
     display: flex;
     flex-direction: column;
-    gap: 16px;
+    gap: 14px;
     z-index: 25;
   }
 
@@ -738,23 +745,29 @@ html.theme-fade *::after {
   }
 
   .v14-booting .v14-rail-group {
-    animation: v14-railIn 0.75s var(--ease) backwards;
+    animation: v14-railIn 0.68s var(--ease) backwards;
   }
 
-  .v14-rail-group--theme {
-    animation-delay: 0.2s;
+  .v14-booting .v14-rail-group--theme {
+    animation-delay: 0.14s;
   }
 
   .v14-rail-group--main {
-    margin-top: 24px;
+    margin-top: 12px;
     padding: 7px 4px;
-    animation-delay: 0.32s;
+  }
+
+  .v14-booting .v14-rail-group--main {
+    animation-delay: 0.24s;
   }
 
   .v14-rail-group--foot {
     margin-top: auto;
     padding: 6px 4px;
-    animation-delay: 0.44s;
+  }
+
+  .v14-booting .v14-rail-group--foot {
+    animation-delay: 0.34s;
   }
 
   .v14-rail-btn {
@@ -1734,29 +1747,56 @@ html.theme-fade *::after {
       display: none;
     }
     .v14-pill {
-      height: 52px;
+      height: 46px;
+    }
+    .v14-brand-pill {
+      padding: 0 11px;
+      gap: 6px;
+    }
+    .v14-brand-pill img {
+      height: 24px !important;
+      max-width: 120px;
+    }
+    .v14-brand-word {
+      display: none !important;
+    }
+    .v14-topbar {
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    /* When the floating bottom rail is active, avoid duplicating module nav in topbar on phones */
+    .v14-shell:has(.v14-rail) .v14-nav {
+      display: none;
     }
     .v14-nav {
-      padding: 5px;
+      padding: 4px;
     }
     .v14-nav-item {
-      height: 40px;
-      padding: 0 13px;
-      font-size: 13.5px;
+      height: 36px;
+      padding: 0 11px;
+      font-size: 13px;
     }
     .v14-nav-ind {
-      top: 5px;
-      height: 40px;
+      top: 4px;
+      height: 36px;
+    }
+    .v14-tools {
+      padding: 0 5px;
+      gap: 2px;
     }
     .v14-tool {
-      width: 38px;
-      height: 38px;
+      width: 34px;
+      height: 34px;
     }
     .v14-user-chev {
       display: none;
     }
     .v14-user-pill {
-      padding: 0 7px;
+      padding: 0 4px;
+    }
+    .v14-user-pill .v14-avatar {
+      width: 34px;
+      height: 34px;
     }
     .v14-stats-grid {
       grid-template-columns: minmax(0, 1fr);

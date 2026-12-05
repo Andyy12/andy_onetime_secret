@@ -10,6 +10,11 @@
 <script setup lang="ts">
 import { getSettingsNavigationSections } from '@/apps/workspace/config/settings-navigation';
 import OIcon from '@/shared/components/icons/OIcon.vue';
+import V14PageHead from '@/shared/components/v14/V14PageHead.vue';
+import {
+  readIndicatorSnapshot,
+  writeIndicatorSnapshot,
+} from '@/shared/config/v14-navigation';
 import { useBootstrapStore } from '@/shared/stores/bootstrapStore';
 import { debugLog } from '@/utils/debug';
 import {
@@ -20,7 +25,7 @@ import {
   isSsoOnlyModeOf,
   isWebAuthnEnabledOf,
 } from '@/utils/features';
-import { computed } from 'vue';
+import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { useRoute } from 'vue-router';
 
@@ -28,12 +33,6 @@ const { t } = useI18n();
 const route = useRoute();
 const bootstrapStore = useBootstrapStore();
 
-// Flatten navigation sections into tab items.
-//
-// Reactivity: deriving feature flags from `bootstrapStore` inside the computed
-// registers each accessed field as a dependency. When checkWindowStatus or
-// changePassword updates the store (e.g. has_password flips after first
-// password set), this recomputes and tabs appear without a page reload.
 const tabItems = computed(() => {
   const features = {
     hasPassword: hasPasswordOf(bootstrapStore),
@@ -54,7 +53,6 @@ const tabItems = computed(() => {
   return visibleItems;
 });
 
-// Check if route matches item or any of its children
 const isActiveRoute = (item: (typeof tabItems.value)[0]): boolean => {
   if (route.path === item.to || route.path.startsWith(item.to + '/')) return true;
   if (item.children) {
@@ -64,49 +62,91 @@ const isActiveRoute = (item: (typeof tabItems.value)[0]): boolean => {
   }
   return false;
 };
+
+const activeId = computed(() => tabItems.value.find((i) => isActiveRoute(i))?.id ?? null);
+
+const navRef = ref<HTMLElement | null>(null);
+const thumbRef = ref<HTMLElement | null>(null);
+let ro: ResizeObserver | null = null;
+
+const placeThumb = () => {
+  const nav = navRef.value;
+  const thumb = thumbRef.value;
+  if (!nav || !thumb) return;
+  const activeEl = activeId.value
+    ? nav.querySelector<HTMLElement>(`[data-settings-tab="${activeId.value}"]`)
+    : null;
+  if (!activeEl) {
+    thumb.style.opacity = '0';
+    return;
+  }
+  const x = activeEl.offsetLeft;
+  const w = activeEl.offsetWidth;
+  thumb.style.opacity = '1';
+  thumb.style.width = `${w}px`;
+  thumb.style.transform = `translateX(${x}px)`;
+  writeIndicatorSnapshot('settings-tabs', { x, y: 0, w, h: activeEl.offsetHeight });
+};
+
+onMounted(async () => {
+  if (thumbRef.value) {
+    const prev = readIndicatorSnapshot('settings-tabs');
+    if (prev) {
+      thumbRef.value.style.transition = 'none';
+      thumbRef.value.style.width = `${prev.w}px`;
+      thumbRef.value.style.transform = `translateX(${prev.x}px)`;
+      void thumbRef.value.offsetWidth;
+      thumbRef.value.style.transition = '';
+    }
+  }
+  await nextTick();
+  placeThumb();
+  if (typeof ResizeObserver !== 'undefined' && navRef.value) {
+    ro = new ResizeObserver(placeThumb);
+    ro.observe(navRef.value);
+  }
+});
+
+watch(
+  () => [activeId.value, tabItems.value.length],
+  async () => {
+    await nextTick();
+    placeThumb();
+  }
+);
+
+onBeforeUnmount(() => ro?.disconnect());
 </script>
 
 <template>
-  <div class="mx-auto max-w-5xl px-4 py-8 sm:px-6 lg:px-8">
-    <!-- Back to Dashboard -->
-    <!-- prettier-ignore-attribute class -->
-    <router-link
-      to="/"
-      class="
-        group mb-6 inline-flex items-center gap-2 text-sm text-gray-600 transition-colors
-        hover:text-gray-900 dark:text-gray-400 dark:hover:text-gray-200">
-      <OIcon
-        collection="heroicons"
-        name="arrow-left"
-        class="size-4 transition-transform group-hover:-translate-x-0.5"
-        aria-hidden="true" />
-      {{ t('web.settings.back_to_dashboard') }}
-    </router-link>
+  <div class="mx-auto w-full max-w-5xl py-2">
+    <V14PageHead
+      :title="t('web.TITLES.account')"
+      :subtitle="t('web.settings.manage_your_account_settings_and_preferences')">
+      <template #actions>
+        <router-link to="/" class="v14-btn">
+          <OIcon
+            collection="heroicons"
+            name="arrow-left"
+            class="size-4"
+            aria-hidden="true" />
+          {{ t('web.settings.back_to_dashboard') }}
+        </router-link>
+      </template>
+    </V14PageHead>
 
-    <!-- Page Header -->
-    <div class="mb-6">
-      <h1 class="text-xl font-medium text-gray-900 dark:text-white">
-        {{ t('web.TITLES.account') }}
-      </h1>
-      <p class="mt-2 text-sm text-gray-600 dark:text-gray-400">
-        {{ t('web.settings.manage_your_account_settings_and_preferences') }}
-      </p>
-    </div>
-
-    <!-- Tab Navigation -->
+    <!-- Sliding-Thumb Segmented Tab Navigation (container positioned: relative via .v14-seg) -->
     <nav
-      class="-mb-px flex space-x-1 overflow-x-auto border-b border-gray-200 dark:border-gray-700"
+      ref="navRef"
+      class="v14-seg mb-6"
       aria-label="Settings navigation">
+      <span ref="thumbRef" class="v14-seg-thumb" aria-hidden="true" />
       <router-link
         v-for="item in tabItems"
         :key="item.id"
         :to="item.to"
-        :class="[
-          'flex items-center gap-2 border-b-2 px-4 py-3 text-sm font-medium whitespace-nowrap transition-colors',
-          isActiveRoute(item)
-            ? 'border-brand-500 text-brand-600 dark:border-brand-400 dark:text-brand-400'
-            : 'border-transparent text-gray-500 hover:border-gray-300 hover:text-gray-700 dark:text-gray-400 dark:hover:border-gray-600 dark:hover:text-gray-300',
-        ]">
+        :data-settings-tab="item.id"
+        :class="['v14-seg-btn', isActiveRoute(item) ? 'on' : '']">
         <OIcon
           :collection="item.icon.collection"
           :name="item.icon.name"
@@ -116,8 +156,8 @@ const isActiveRoute = (item: (typeof tabItems.value)[0]): boolean => {
       </router-link>
     </nav>
 
-    <!-- Content Area -->
-    <div class="pt-6">
+    <!-- Content Area (individual settings pages provide their own .v14-card sections — no nested cards) -->
+    <div>
       <slot></slot>
     </div>
   </div>

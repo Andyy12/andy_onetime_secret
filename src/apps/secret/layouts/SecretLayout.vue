@@ -45,8 +45,8 @@
   });
 
   const transactionalClasses = computed(() => {
-    const base = 'container mx-auto flex min-w-[320px] max-w-2xl flex-1 flex-col px-2 sm:px-4 justify-start';
-    return props.displayMasthead ? `${base} py-6` : `${base} pt-10 pb-6`;
+    const base = 'mx-auto flex w-full min-w-[320px] max-w-3xl flex-1 flex-col px-1 sm:px-3 justify-start';
+    return props.displayMasthead ? `${base} py-2` : `${base} pt-6 pb-6`;
   });
 </script>
 
@@ -56,7 +56,7 @@
       <!-- Authenticated: Full Dashboard v14 shell with side rail + context bar -->
       <V14Shell v-if="authenticated" :show-rail="true" :show-context-bar="true">
         <template #topbar="{ modules }">
-          <ManagementHeader v-bind="props" :v14-modules="modules" />
+          <ManagementHeader v-bind="props" :display-primary-nav="false" :v14-modules="modules" />
         </template>
 
         <template #context-controls>
@@ -64,7 +64,7 @@
         </template>
 
         <template #default>
-          <main class="mx-auto w-full min-w-[320px] max-w-4xl flex-1">
+          <main class="mx-auto w-full min-w-[320px] flex-1">
             <slot></slot>
           </main>
         </template>

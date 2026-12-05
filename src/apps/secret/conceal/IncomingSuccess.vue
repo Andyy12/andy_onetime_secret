@@ -155,15 +155,17 @@
           </div>
         </div>
 
-        <!-- Information Box -->
+        <!-- Information Box (token-clean GoDatalize surface, no purple gradient) -->
         <div
-          class="mb-8 overflow-hidden rounded-xl border border-purple-200 bg-gradient-to-br from-purple-50 to-blue-50 dark:border-purple-900/50 dark:from-purple-950/30 dark:to-blue-950/30">
+          class="mb-8 overflow-hidden rounded-[18px]"
+          style="background: var(--soft); border: 1px solid var(--line)">
           <div class="flex gap-4 p-4">
-            <div class="flex-shrink-0">
+            <div class="shrink-0">
               <div
-                class="flex size-10 items-center justify-center rounded-lg bg-purple-100 dark:bg-purple-900/50">
+                class="flex size-10 items-center justify-center rounded-full"
+                style="background: var(--acento-soft); color: var(--acento)">
                 <svg
-                  class="size-6 text-purple-600 dark:text-purple-400"
+                  class="size-5"
                   fill="currentColor"
                   viewBox="0 0 20 20">
                   <path
@@ -174,10 +176,10 @@
               </div>
             </div>
             <div class="flex-1">
-              <h3 class="mb-2 font-semibold text-purple-900 dark:text-purple-200">
+              <h3 class="mb-1.5 font-semibold" style="color: var(--ink)">
                 {{ t('incoming.success_info_title') }}
               </h3>
-              <p class="text-sm leading-relaxed text-purple-800 dark:text-purple-300">
+              <p class="text-sm leading-relaxed" style="color: var(--muted)">
                 {{ t('incoming.success_info_description') }}
               </p>
             </div>
