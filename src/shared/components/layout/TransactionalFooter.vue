@@ -1,12 +1,12 @@
 <!-- src/shared/components/layout/TransactionalFooter.vue -->
 
 <script setup lang="ts">
-  import { useI18n } from 'vue-i18n';
+  import FooterLinks from '@/shared/components/layout/FooterLinks.vue';
   import FeedbackToggle from '@/shared/components/ui/FeedbackToggle.vue';
   import JurisdictionToggle from '@/shared/components/ui/JurisdictionToggle.vue';
   import LanguageToggle from '@/shared/components/ui/LanguageToggle.vue';
-  import FooterLinks from '@/shared/components/layout/FooterLinks.vue';
   import ThemeToggle from '@/shared/components/ui/ThemeToggle.vue';
+  import { useFooterConfig } from '@/shared/composables/useFooterConfig';
   import {
     GODATALIZE_WEBSITE_LABEL,
     GODATALIZE_WEBSITE_URL,
@@ -14,10 +14,10 @@
   } from '@/shared/constants/brand';
   import { useBootstrapStore } from '@/shared/stores/bootstrapStore';
   import { useProductIdentity } from '@/shared/stores/identityStore';
-  import { useFooterConfig } from '@/shared/composables/useFooterConfig';
   import type { LayoutProps } from '@/types/ui/layouts';
   import { storeToRefs } from 'pinia';
   import { computed } from 'vue';
+  import { useI18n } from 'vue-i18n';
 
   withDefaults(defineProps<LayoutProps>(), {
     displayFeedback: true,
@@ -34,7 +34,6 @@
     regions,
     authentication,
     i18n_enabled,
-    ot_version,
     ot_version_long,
     ui,
     brand_product_name,
@@ -43,61 +42,43 @@
   const { isCustom } = storeToRefs(useProductIdentity());
   const { showVersionConfig } = useFooterConfig();
 
-  // Hide regions toggle on custom domains (they're tied to a specific deployment)
   const showRegionsToggle = computed(
     () => regions_enabled.value && !!regions?.value && !isCustom.value
   );
 </script>
 
 <template>
-  <!-- prettier-ignore-attribute class -->
   <footer
-    class="
-    w-full min-w-[320px]
-    bg-gray-100
-    py-16 transition-all
-    duration-300 dark:bg-gray-800"
+    class="mt-10 w-full min-w-[320px] border-t pt-6 pb-4 transition-colors"
+    style="border-color: var(--line); color: var(--muted)"
     :aria-label="t('web.layout.site_footer')">
-    <div class="container mx-auto max-w-2xl px-4">
-      <!-- Footer Links Section -->
+    <div class="mx-auto w-full max-w-4xl">
       <FooterLinks v-if="displayFooterLinks" />
 
-      <!-- Existing Footer Content -->
-      <!-- prettier-ignore-attribute class -->
       <div
-        class="
-        flex
-        flex-col-reverse items-center
-        justify-between
-        space-y-6 space-y-reverse md:flex-row
-        md:space-y-0"
+        class="flex flex-col-reverse items-center justify-between gap-4 md:flex-row"
         :class="
           displayFooterLinks && ui?.footer_links?.enabled
-            ? 'mt-8 border-t border-gray-200 pt-8 dark:border-gray-700'
+            ? 'mt-6 border-t pt-6'
             : ''
-        ">
-        <!-- Version and Powered By -->
-        <!-- prettier-ignore-attribute class -->
-        <div
-          class="
-          flex w-full
-          flex-wrap items-center justify-center
-          text-center
-          text-xs text-gray-600 dark:text-gray-400 md:w-auto md:justify-start md:text-left">
+        "
+        style="border-color: var(--line)">
+        <div class="flex flex-wrap items-center justify-center text-xs md:justify-start">
           <span
             v-if="displayVersion && showVersionConfig"
             :title="`${t('web.COMMON.version')} v${ot_version_long}`">
             <a
               :href="GODATALIZE_WEBSITE_URL"
               target="_blank"
-              rel="noopener noreferrer">
+              rel="noopener noreferrer"
+              class="font-medium hover:underline">
               {{ GODATALIZE_WEBSITE_LABEL }}
             </a>
           </span>
           <span
             v-if="displayVersion && showVersionConfig && displayPoweredBy"
-            class="flex items-center justify-center px-2">
-            -
+            class="px-2">
+            •
           </span>
           <span
             v-if="displayPoweredBy"
@@ -106,34 +87,22 @@
               :href="t('web.COMMON.website_url')"
               target="_blank"
               rel="noopener noreferrer">
-              {{ t('web.branding.powered_by_onetime_secret', { product_name: brand_product_name ?? NEUTRAL_BRAND_DEFAULTS.product_name }) }}
+              {{
+                t('web.branding.powered_by_onetime_secret', {
+                  product_name: brand_product_name ?? NEUTRAL_BRAND_DEFAULTS.product_name,
+                })
+              }}
             </a>
           </span>
         </div>
 
-        <!-- Toggles Section -->
-        <!-- prettier-ignore-attribute class -->
         <div
           v-if="displayToggles"
-          class="flex w-full flex-row items-center justify-center gap-4 sm:w-auto sm:justify-end">
+          class="flex flex-row items-center justify-center gap-3 sm:justify-end">
           <JurisdictionToggle v-if="showRegionsToggle" />
-
-          <!-- prettier-ignore-attribute class -->
-          <ThemeToggle
-            class="text-gray-500 transition-colors duration-200
-              hover:text-gray-800 dark:text-gray-400 dark:hover:text-gray-100"
-            :aria-label="t('web.layout.toggle_dark_mode')" />
-
-          <LanguageToggle
-            v-if="i18n_enabled"
-            :compact="true"
-            max-height="max-h-dvh" />
-
-          <!-- prettier-ignore-attribute class -->
-          <FeedbackToggle
-            v-if="displayFeedback && authentication?.enabled"
-            class="text-gray-500 transition-colors duration-200
-              hover:text-gray-800 dark:text-gray-400 dark:hover:text-gray-100" />
+          <ThemeToggle :aria-label="t('web.layout.toggle_dark_mode')" />
+          <LanguageToggle v-if="i18n_enabled" :compact="true" max-height="max-h-dvh" />
+          <FeedbackToggle v-if="displayFeedback && authentication?.enabled" />
         </div>
       </div>
     </div>

@@ -12,72 +12,13 @@
 
 <template layout="">
 <!doctype html>
-<html lang="{{locale}}" class="light">
+<html lang="{{locale}}" class="light" data-theme="light">
   <head>
-    <script nonce="{{app.nonce}}">
-      (() => {
-        var { matches: isRestMode } = window.matchMedia('(prefers-color-scheme: dark)');
-        var storedMode = (typeof localStorage !== 'undefined') ? localStorage.getItem('restMode') : null;
-        // GoDatalize: dark is the default theme; 'auto' follows the OS.
-        var followsSystem = storedMode === 'auto';
-        var humanElement = document.documentElement;
-        var nightVision = '#0a0e14';
-        var dayVision = '#ffffff';
-
-        var visualSettings = {
-          true: {
-            bgColor: nightVision,
-            textColor: dayVision,
-            removeClass: 'light',
-            addClass: 'dark'
-          },
-          false: {
-            bgColor: dayVision,
-            textColor: nightVision,
-            removeClass: 'dark',
-            addClass: 'light'
-          }
-        };
-
-        // Apply the stored preference before Vue mounts to avoid a flash of
-        // the wrong theme: 'false' = light, 'auto' = OS preference, anything
-        // else (including no preference) = dark.
-        var effectiveMode = storedMode === 'false'
-          ? false
-          : (followsSystem ? isRestMode : true);
-        var config = visualSettings[effectiveMode];
-        window.enjoyTheVue = false; // Vue will reconcile on mount
-
-        // Function to adjust the visual environment
-        function adjustVisualEnvironment() {
-          humanElement.style.setProperty('--bg-color', config.bgColor);
-          humanElement.style.setProperty('--text-color', config.textColor);
-          humanElement.classList.remove(config.removeClass);
-          humanElement.classList.add(config.addClass);
-        }
-
-        // Initial adjustment
-        adjustVisualEnvironment();
-
-        // Re-adjust on system color scheme change (only in 'auto' mode)
-        window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', (e) => {
-          if (!followsSystem) return;
-          isRestMode = e.matches;
-          config = visualSettings[isRestMode];
-          adjustVisualEnvironment();
-        });
-      })();
-    </script>
+    <script nonce="{{app.nonce}}" src="/dist/theme-init.js"></script>
     {{> partials/head}}
   </head>
-  <body class="font-sans bg-white dark:bg-gray-900 text-gray-900 dark:text-gray-100">
+  <body class="font-sans">
     <div id="app">
-      <!-- Fallback: Vue replaces this on mount. If Vue fails to load, this remains visible.
-           The two loader pieces can be shown or hidden independently by flipping the
-           data attributes on .app-fallback below. They can appear together, one or
-           the other, or neither:
-             data-show-orb="true|false"   tri-color spinning orb
-             data-show-text="true|false"  "Loading..." text with blinking dots -->
       <div class="app-fallback" data-show-orb="true" data-show-text="false">
         <div class="app-fallback-inner">
           <div class="loader-orb" aria-hidden="true"></div>
@@ -88,32 +29,35 @@
         </div>
       </div>
     </div>
-    <style>
-      /* Fallback styles - must be inline since CSS bundle may not load.
-         Tailwind v4 puts utilities in @layer, so un-layered styles here
-         win the cascade.
-
-         Body background controlled solely by .dark class on <html>.
-         The inline script in <head> already converts prefers-color-scheme
-         to the appropriate class, so no media query fallback is needed.
-         Using both created a conflict when user had stored light preference
-         but system was in dark mode. */
-      body {
-        background-color: #ffffff;
-        color: #111827;
+    <style nonce="{{app.nonce}}">
+      :root {
+        color-scheme: light;
       }
-      html.dark body {
-        background-color: rgb(17, 24, 39);
-        color: #f3f4f6;
+      html.dark,
+      html[data-theme="dark"] {
+        color-scheme: dark;
+      }
+      body {
+        margin: 0;
+        background-color: var(--page, #e8edf4);
+        color: var(--ink, #0a0e14);
+      }
+      html.dark body,
+      html[data-theme="dark"] body {
+        background-color: var(--page, #06090e);
+        color: var(--ink, #e8edf4);
       }
       .app-fallback {
         min-height: 100vh;
         display: flex;
         align-items: center;
         justify-content: center;
-        color: #6b7280;
+        color: var(--muted, #556277);
       }
-      html.dark .app-fallback { color: #9ca3af; }
+      html.dark .app-fallback,
+      html[data-theme="dark"] .app-fallback {
+        color: var(--muted, #9aa6b8);
+      }
       .app-fallback-inner {
         display: flex;
         flex-direction: column;
@@ -121,20 +65,17 @@
         gap: 1rem;
         text-align: center;
       }
-      /* Independent toggles - the parent's data attributes drive visibility. */
       .app-fallback[data-show-orb="false"] .loader-orb { display: none; }
       .app-fallback[data-show-text="false"] .loader-text { display: none; }
-      /* Tri-color gradient orb using the brand + brandcomp palette
-         (brand-500 #dc4a22, brand-400 #e68b5e, brandcomp-500 #23b5dd). */
       .loader-orb {
         width: 2.6rem;
         height: 2.6rem;
         border-radius: 50%;
         background: conic-gradient(from 0deg,
-          #dc4a22,
-          #e68b5e 33%,
-          #23b5dd 66%,
-          #dc4a22);
+          var(--marca-teal, #0a7f6c),
+          var(--marca-teal-claro, #36d7b7) 40%,
+          var(--marca-ambar, #ffb547) 75%,
+          var(--marca-teal, #0a7f6c));
         animation: orb-spin 1.8s linear infinite;
         position: relative;
       }
@@ -142,10 +83,7 @@
         content: "";
         position: absolute;
         inset: 4px;
-        /* --bg-color is set on <html> by the inline script in <head> before
-           first paint, so the inner disc tracks the body background in both
-           themes without a separate dark override. */
-        background: var(--bg-color, #ffffff);
+        background: var(--bg-color, #f5f7fa);
         border-radius: 50%;
       }
       @keyframes orb-spin { to { transform: rotate(360deg); } }
@@ -160,7 +98,6 @@
         0%, 20% { opacity: 0; }
         40%, 100% { opacity: 1; }
       }
-      /* Hide fallback once Vue mounts (adds data-v-app attribute) */
       #app[data-v-app] .app-fallback { display: none; }
     </style>
   </body>

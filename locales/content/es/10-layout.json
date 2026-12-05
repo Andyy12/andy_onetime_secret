@@ -350,5 +350,149 @@
   "web.layout.colonels_only_badge": {
     "text": "Solo Colonels",
     "source_hash": "3f1e2dbd"
+  },
+  "web.v14.reduce_motion": {
+    "text": "Reducir movimiento",
+    "source_hash": "297ef4c7"
+  },
+  "web.v14.reduce_motion_desc": {
+    "text": "Desactiva las animaciones de entrada y la transición líquida de tema.",
+    "source_hash": "2af39fda"
+  },
+  "web.v14.replay_intro": {
+    "text": "Repetir animación de inicio",
+    "source_hash": "41118486"
+  },
+  "web.v14.replay_intro_short": {
+    "text": "Repetir",
+    "source_hash": "c8dae637"
+  },
+  "web.v14.replay_intro_desc": {
+    "text": "Vuelve a reproducir la coreografía de entrada del panel.",
+    "source_hash": "ed163f02"
+  },
+  "web.v14.search_placeholder": {
+    "text": "Buscar módulos, acciones rápidas, secretos recientes...",
+    "source_hash": "10d44490"
+  },
+  "web.v14.search_shortcut": {
+    "text": "Buscar (Ctrl+K)",
+    "source_hash": "f767fd0d"
+  },
+  "web.v14.palette_actions": {
+    "text": "Acciones rápidas",
+    "source_hash": "1810407f"
+  },
+  "web.v14.palette_modules": {
+    "text": "Módulos",
+    "source_hash": "76c86c4c"
+  },
+  "web.v14.palette_settings": {
+    "text": "Cuenta y ajustes",
+    "source_hash": "456684ce"
+  },
+  "web.v14.palette_recent": {
+    "text": "Secretos recientes",
+    "source_hash": "dfb6fac9"
+  },
+  "web.v14.palette_no_results": {
+    "text": "Sin resultados para «{query}»",
+    "source_hash": "41cd4713"
+  },
+  "web.v14.palette_move": {
+    "text": "mover",
+    "source_hash": "b65e7037"
+  },
+  "web.v14.palette_open": {
+    "text": "abrir",
+    "source_hash": "9c91eab3"
+  },
+  "web.v14.palette_anywhere": {
+    "text": "en cualquier vista",
+    "source_hash": "dc0fff90"
+  },
+  "web.v14.go_to_module": {
+    "text": "Ir al módulo",
+    "source_hash": "e4caff86"
+  },
+  "web.v14.quick_action": {
+    "text": "Acción rápida",
+    "source_hash": "10cca1b3"
+  },
+  "web.v14.nav_overview": {
+    "text": "Inicio",
+    "source_hash": "d4b1ea57"
+  },
+  "web.v14.nav_recent": {
+    "text": "Recientes",
+    "source_hash": "690dbe9d"
+  },
+  "web.v14.nav_incoming": {
+    "text": "Solicitudes",
+    "source_hash": "ada27592"
+  },
+  "web.v14.nav_domains": {
+    "text": "Dominios",
+    "source_hash": "ced67718"
+  },
+  "web.v14.nav_organizations": {
+    "text": "Organizaciones",
+    "source_hash": "2730183d"
+  },
+  "web.v14.nav_security": {
+    "text": "Seguridad",
+    "source_hash": "8f6fb4eb"
+  },
+  "web.v14.nav_settings": {
+    "text": "Ajustes",
+    "source_hash": "74a883a0"
+  },
+  "web.v14.overview_subtitle": {
+    "text": "Crea enlaces cifrados de un solo uso, supervisa entregas activas y verifica su destrucción.",
+    "source_hash": "81b7e6b1"
+  },
+  "web.v14.kpi_active": {
+    "text": "Enlaces activos",
+    "source_hash": "19c30f8c"
+  },
+  "web.v14.kpi_active_foot": {
+    "text": "Listos para abrirse una vez",
+    "source_hash": "f0bb588c"
+  },
+  "web.v14.kpi_revealed": {
+    "text": "Revelados",
+    "source_hash": "17376ee4"
+  },
+  "web.v14.kpi_revealed_foot": {
+    "text": "Leídos y destruidos",
+    "source_hash": "b0fd4ca9"
+  },
+  "web.v14.kpi_total": {
+    "text": "Total compartidos",
+    "source_hash": "9f711137"
+  },
+  "web.v14.kpi_total_foot": {
+    "text": "Registrados en tu espacio",
+    "source_hash": "e99934fe"
+  },
+  "web.v14.kpi_domains": {
+    "text": "Dominios propios",
+    "source_hash": "e4351f23"
+  },
+  "web.v14.kpi_domains_foot": {
+    "text": "Puntos de marca activos",
+    "source_hash": "d2c31754"
+  },
+  "web.v14.activity_popover_title": {
+    "text": "Actividad reciente de secretos",
+    "source_hash": "28ca221c"
+  },
+  "web.v14.activity_view_all": {
+    "text": "Ver todos los recientes",
+    "source_hash": "4f78f5e2"
+  },
+  "web.v14.activity_empty": {
+    "text": "Aún no hay secretos recientes.",
+    "source_hash": "42a3cf0b"
   }
 }

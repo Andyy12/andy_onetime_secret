@@ -9,6 +9,7 @@
 <script setup lang="ts">
   import BrandedFooter from '@/apps/secret/components/layout/BrandedFooter.vue';
   import BrandedHeader from '@/apps/secret/components/layout/BrandedHeader.vue';
+  import V14Shell from '@/shared/components/v14/V14Shell.vue';
   import BaseLayout from '@/shared/layouts/BaseLayout.vue';
   import type { LayoutProps } from '@/types/ui/layouts';
   import { computed } from 'vue';
@@ -27,24 +28,28 @@
 
   const mainClasses = computed(() => {
     const base = 'container mx-auto flex min-w-[320px] max-w-2xl flex-1 flex-col px-4 justify-start';
-    return props.displayMasthead ? `${base} py-8` : `${base} pt-16 pb-8`;
+    return props.displayMasthead ? `${base} py-6` : `${base} pt-8 pb-8`;
   });
 </script>
 
 <template>
   <BaseLayout v-bind="props">
-    <template #header>
-      <BrandedHeader v-bind="props" />
-    </template>
     <template #main>
-      <div class="min-h-screen bg-gray-50 dark:bg-gray-900">
-        <main :class="mainClasses">
-          <slot></slot>
-        </main>
-      </div>
-    </template>
-    <template #footer>
-      <BrandedFooter v-bind="props" />
+      <V14Shell :show-rail="false" :show-context-bar="false" :public-width="true">
+        <template #topbar>
+          <BrandedHeader v-bind="props" />
+        </template>
+
+        <template #default>
+          <main :class="mainClasses">
+            <slot></slot>
+          </main>
+        </template>
+
+        <template #footer>
+          <BrandedFooter v-bind="props" />
+        </template>
+      </V14Shell>
     </template>
   </BaseLayout>
 </template>

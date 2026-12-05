@@ -72,28 +72,33 @@ const showProgressBar = computed(() =>
     :leave-to-class="enterFromClasses">
     <div
       v-if="show"
-      class="fixed z-50 flex max-w-sm items-center gap-3 rounded-lg px-4 py-3 shadow-lg ring-1 backdrop-blur-sm transition-colors duration-200"
-      :class="[positionClasses, colorConfig.bgClasses, colorConfig.ringClasses]"
+      class="v14-toast fixed z-50 overflow-hidden"
+      :class="[
+        positionClasses,
+        {
+          'v14-toast--error': effectiveSeverity === 'error',
+          'v14-toast--warning': effectiveSeverity === 'warning',
+        },
+      ]"
       role="status"
       aria-live="polite">
-      <OIcon
-        collection="mdi"
-        :name="meta.icon"
-        class="size-5 shrink-0 transition-all duration-200"
-        :class="iconClasses"
-        aria-hidden="true" />
+      <span class="v14-toast-ic">
+        <OIcon
+          collection="mdi"
+          :name="meta.icon"
+          class="size-4 shrink-0 transition-all duration-200"
+          :class="{ 'animate-spin motion-reduce:animate-none': meta.spinIcon }"
+          aria-hidden="true" />
+      </span>
 
-      <span
-        class="min-w-0 flex-1 text-sm font-medium transition-all duration-200"
-        :class="colorConfig.textClasses">
+      <span class="min-w-0 flex-1 text-sm font-medium transition-all duration-200">
         {{ message }}
       </span>
 
       <button
         v-if="dismissible && !loading"
         type="button"
-        class="shrink-0 rounded-full p-0.5 transition-colors hover:bg-black/5 dark:hover:bg-white/10"
-        :class="colorConfig.textClasses"
+        class="shrink-0 rounded-full p-1 opacity-75 transition-opacity hover:opacity-100"
         @click="emit('dismiss')">
         <span class="sr-only">{{ t('web.LABELS.dismiss') }}</span>
         <OIcon
@@ -105,7 +110,6 @@ const showProgressBar = computed(() =>
       <div
         v-if="showProgressBar"
         class="progress-shrink absolute bottom-0 left-0 h-0.5 rounded-full bg-current opacity-30"
-        :class="colorConfig.textClasses"
         :style="{ animationDuration: `${duration}ms` }">
       </div>
     </div>

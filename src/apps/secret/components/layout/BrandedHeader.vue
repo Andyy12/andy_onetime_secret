@@ -45,10 +45,10 @@
 <template>
   <header
     v-if="headerEnabled"
-    class="bg-white dark:bg-gray-900">
+    class="bg-transparent">
     <div
       v-if="displayMasthead"
-      class="container mx-auto min-w-[320px] max-w-2xl p-4">
+      class="container mx-auto min-w-[320px] max-w-2xl p-2 sm:p-4">
       <BrandedMasthead
         v-if="productIdentity.isCustom"
         :headertext="headertext"

@@ -2,6 +2,7 @@
 
 <script setup lang="ts">
   import { useTheme } from '@/shared/composables/useTheme';
+  import { elementCenter } from '@/shared/utils/themeTransition';
   import { onMounted, onUnmounted } from 'vue';
   import { useI18n } from 'vue-i18n';
 
@@ -15,8 +16,9 @@
 
   const { isDarkMode, toggleDarkMode, initializeTheme, clearThemeListeners } = useTheme();
 
-  const handleToggle = () => {
-    toggleDarkMode();
+  const handleToggle = (event?: Event) => {
+    const target = event?.currentTarget instanceof HTMLElement ? event.currentTarget : null;
+    toggleDarkMode(elementCenter(target));
     emit('theme-changed', isDarkMode.value);
 
     // Announce theme change to screen readers

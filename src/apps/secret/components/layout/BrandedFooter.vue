@@ -34,7 +34,7 @@ const { t } = useI18n();
 </script>
 <template>
   <footer
-    class="w-full min-w-[320px] bg-gray-100 py-6 transition-colors duration-300 dark:bg-gray-800"
+    class="v14-footer w-full min-w-[320px] transition-colors duration-300"
     :aria-label="t('web.layout.site_footer')">
     <div
       v-if="productIdentity.isCanonical"

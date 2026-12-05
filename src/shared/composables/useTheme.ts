@@ -1,39 +1,47 @@
 // src/shared/composables/useTheme.ts
 
+import { liquidSwitch, type ThemeOrigin } from '@/shared/utils/themeTransition';
 import { ref, watch } from 'vue';
 
 /**
- * Theme preference (GoDatalize brand §4.5):
- *  - 'dark'  — always dark (the default: dark is the brand identity)
+ * Theme preference (Dashboard v14 + GoDatalize):
+ *  - 'auto'  — follow the operating system's prefers-color-scheme live ("El del PC", default)
  *  - 'light' — always light
- *  - 'auto'  — follow the operating system's prefers-color-scheme
+ *  - 'dark'  — always dark
  *
- * Persisted in localStorage under the legacy 'restMode' key as
- * 'true' (dark) / 'false' (light) / 'auto', which the pre-paint script in
- * apps/web/core/templates/{index,admin}.rue reads before Vue mounts.
+ * Persisted in localStorage under 'restMode' as 'auto' | 'false' (light) | 'true' (dark),
+ * matching the synchronous pre-paint script in `/dist/theme-init.js`.
  */
 export type ThemePreference = 'dark' | 'light' | 'auto';
 
 const STORAGE_KEY = 'restMode';
 
-const isDarkMode = ref(true);
-const themePreference = ref<ThemePreference>('dark');
+const isDarkMode = ref(false);
+const themePreference = ref<ThemePreference>('auto');
 const themeListeners = new Set<(isDark: boolean) => void>();
 const isInitialized = ref(false);
 
 let systemQuery: MediaQueryList | null = null;
 
 function readStoredPreference(): ThemePreference {
-  const stored = typeof localStorage !== 'undefined' ? localStorage.getItem(STORAGE_KEY) : null;
-  if (stored === 'false') return 'light';
-  if (stored === 'auto') return 'auto';
-  return 'dark';
+  try {
+    const stored = typeof localStorage !== 'undefined' ? localStorage.getItem(STORAGE_KEY) : null;
+    if (stored === 'true' || stored === 'dark') return 'dark';
+    if (stored === 'false' || stored === 'light') return 'light';
+    return 'auto';
+  } catch {
+    return 'auto';
+  }
 }
 
 function storePreference(preference: ThemePreference): void {
-  if (typeof localStorage === 'undefined') return;
-  const value = preference === 'auto' ? 'auto' : String(preference === 'dark');
-  localStorage.setItem(STORAGE_KEY, value);
+  try {
+    if (typeof localStorage === 'undefined') return;
+    const value = preference === 'auto' ? 'auto' : String(preference === 'dark');
+    localStorage.setItem(STORAGE_KEY, value);
+  } catch {
+    /* ignore storage quota / private mode errors */
+  }
 }
 
 function systemPrefersDark(): boolean {
@@ -53,27 +61,41 @@ export function useTheme() {
   const notify = () => themeListeners.forEach((listener) => listener(isDarkMode.value));
 
   const updateDarkMode = () => {
-    document.documentElement.classList.toggle('dark', isDarkMode.value);
-    document.documentElement.classList.toggle('light', !isDarkMode.value);
+    if (typeof document === 'undefined') return;
+    const dark = isDarkMode.value;
+    const root = document.documentElement;
+    root.classList.toggle('dark', dark);
+    root.classList.toggle('light', !dark);
+    root.setAttribute('data-theme', dark ? 'dark' : 'light');
+    root.setAttribute('data-theme-pref', themePreference.value);
+    root.style.setProperty('--bg-color', dark ? '#0a0e14' : '#f5f7fa');
+    root.style.setProperty('--text-color', dark ? '#e8edf4' : '#0a0e14');
   };
 
-  const onSystemChange = () => {
+  const attachSystemListener = () => {
+    if (typeof window === 'undefined' || !('matchMedia' in window)) return;
+    const mq = window.matchMedia('(prefers-color-scheme: dark)');
+    if (mq && systemQuery !== mq) {
+      systemQuery?.removeEventListener?.('change', onSystemChange);
+      systemQuery = mq;
+      systemQuery?.addEventListener?.('change', onSystemChange);
+    }
+  };
+
+  const onSystemChange = (event?: MediaQueryListEvent) => {
     if (themePreference.value !== 'auto') return;
-    isDarkMode.value = systemPrefersDark();
+    const nextDark = typeof event?.matches === 'boolean' ? event.matches : systemPrefersDark();
+    isDarkMode.value = nextDark;
     updateDarkMode();
     notify();
   };
 
   const initializeTheme = () => {
+    attachSystemListener();
     if (isInitialized.value) return;
     themePreference.value = readStoredPreference();
     isDarkMode.value = resolveIsDark(themePreference.value);
     updateDarkMode();
-
-    if (typeof window !== 'undefined' && 'matchMedia' in window && !systemQuery) {
-      systemQuery = window.matchMedia('(prefers-color-scheme: dark)');
-      systemQuery?.addEventListener?.('change', onSystemChange);
-    }
     isInitialized.value = true;
   };
 
@@ -82,26 +104,41 @@ export function useTheme() {
     return () => themeListeners.delete(callback);
   };
 
-  /** Set an explicit preference ('dark' | 'light' | 'auto') and persist it. */
-  const setThemePreference = (preference: ThemePreference) => {
+  /**
+   * Set an explicit preference ('dark' | 'light' | 'auto'), persist immediately
+   * BEFORE any View Transition, and animate with the liquid blob if an origin is given.
+   */
+  const setThemePreference = (preference: ThemePreference, origin?: ThemeOrigin) => {
     if (!isInitialized.value) initializeTheme();
+    const prevDark = isDarkMode.value;
+    const nextDark = resolveIsDark(preference);
+
+    // Always persist synchronously on the click itself before starting View Transition!
     themePreference.value = preference;
     storePreference(preference);
-    isDarkMode.value = resolveIsDark(preference);
-    updateDarkMode();
-    notify();
+
+    if (prevDark === nextDark) {
+      updateDarkMode();
+      return;
+    }
+
+    liquidSwitch(origin, () => {
+      isDarkMode.value = nextDark;
+      updateDarkMode();
+      notify();
+    });
   };
 
   /** Flip between explicit dark and light (leaves 'auto'). */
-  const toggleDarkMode = () => {
+  const toggleDarkMode = (origin?: ThemeOrigin) => {
     if (!isInitialized.value) initializeTheme();
-    setThemePreference(isDarkMode.value ? 'light' : 'dark');
+    setThemePreference(isDarkMode.value ? 'light' : 'dark', origin);
   };
 
-  const setTheme = (themeName: string) => {
+  const setTheme = (themeName: string, origin?: ThemeOrigin) => {
     const preferences: ThemePreference[] = ['dark', 'light', 'auto'];
-    const preference = preferences.find((p) => p === themeName) ?? 'light';
-    setThemePreference(preference);
+    const preference = preferences.find((p) => p === themeName) ?? 'auto';
+    setThemePreference(preference, origin);
   };
 
   function getThemeListenersSize() {

@@ -79,28 +79,31 @@ const iconClasses = computed(() => {
     :leave-to-class="enterFromClasses">
     <div
       v-if="show"
-      class="fixed z-50 flex items-center gap-2 px-3 py-1.5 shadow-md ring-1 backdrop-blur-sm transition-all duration-200"
+      class="v14-toast fixed z-50"
       :class="[
         positionClasses,
-        colorConfig.bgClasses,
-        colorConfig.ringClasses,
         roundedClass,
-        { 'animate-subtle-pulse': shouldPulse },
-        { 'px-2': !showLabel }
+        {
+          'v14-toast--error': effectiveSeverity === 'error',
+          'v14-toast--warning': effectiveSeverity === 'warning',
+          'animate-subtle-pulse': shouldPulse,
+          'w-auto': !showLabel,
+        },
       ]"
       role="status"
       aria-live="polite">
-      <OIcon
-        collection="mdi"
-        :name="meta.icon"
-        class="size-4 shrink-0 transition-all duration-200"
-        :class="iconClasses"
-        aria-hidden="true" />
+      <span class="v14-toast-ic">
+        <OIcon
+          collection="mdi"
+          :name="meta.icon"
+          class="size-4 shrink-0 transition-all duration-200"
+          :class="{ 'animate-spin motion-reduce:animate-none': meta.spinIcon }"
+          aria-hidden="true" />
+      </span>
 
       <span
         v-if="showLabel && message"
-        class="max-w-sm break-words text-sm font-medium transition-all duration-200"
-        :class="colorConfig.textClasses">
+        class="max-w-sm flex-1 break-words text-sm font-medium transition-all duration-200">
         {{ message }}
       </span>
 

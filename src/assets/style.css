@@ -10,7 +10,7 @@
  * tailwind.config.ts. Dark mode is toggled by adding the `dark` class to
  * <html> (see src/shared/composables/useTheme.ts).
  */
-@custom-variant dark (&:is(.dark *));
+@custom-variant dark (&:is(.dark *, [data-theme='dark'] *));
 
 /*
  * Source paths Tailwind scans for class names — replaces the `content`
@@ -327,7 +327,7 @@
   /* Base element styles */
   html {
     font-family: var(--font-sans);
-    background-color: var(--color-bg);
+    background-color: var(--page, var(--color-bg));
   }
 
   h1,
@@ -383,22 +383,24 @@
   }
 
   h1 {
-    @apply mb-3 text-4xl font-bold text-gray-900;
+    @apply mb-3 text-4xl font-bold text-gray-900 dark:text-gray-100;
   }
 
   h2 {
-    @apply mb-3 text-3xl font-bold text-gray-800;
+    @apply mb-3 text-3xl font-bold text-gray-800 dark:text-gray-100;
   }
 
   h3 {
-    @apply mb-2 text-2xl font-semibold text-gray-700;
+    @apply mb-2 text-2xl font-semibold text-gray-700 dark:text-gray-200;
   }
 
   h4 {
-    @apply mb-1 text-xl font-medium text-gray-600;
+    @apply mb-1 text-xl font-medium text-gray-600 dark:text-gray-300;
   }
 
   h5 {
-    @apply mb-2 text-lg font-semibold text-gray-700;
+    @apply mb-2 text-lg font-semibold text-gray-700 dark:text-gray-200;
   }
 }
+
+@import './v14-design.css';

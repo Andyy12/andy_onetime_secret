@@ -18,102 +18,124 @@ const schema = z.object({
 
 <template layout="">
 <!doctype html>
-<html lang="{{locale}}" class="light">
+<html lang="{{locale}}" class="light" data-theme="light">
   <head>
+    <script nonce="{{app.nonce}}" src="/dist/theme-init.js"></script>
     {{> partials/head}}
     <title>Server Error - {{site_host}}</title>
     <style nonce="{{app.nonce}}">
+      :root {
+        color-scheme: light;
+        --err-page: var(--page, #e8edf4);
+        --err-card: var(--card, #ffffff);
+        --err-soft: var(--soft, #f2f5f9);
+        --err-line: var(--line, #e3e8f0);
+        --err-ink: var(--ink, #0a0e14);
+        --err-muted: var(--muted, #556277);
+        --err-solid: var(--solid, #0a0e14);
+        --err-on-solid: var(--on-solid, #ffffff);
+        --err-danger: var(--red, #c0362c);
+      }
+      html.dark,
+      html[data-theme="dark"] {
+        color-scheme: dark;
+        --err-page: var(--page, #06090e);
+        --err-card: var(--card, #121823);
+        --err-soft: var(--soft, #1a2230);
+        --err-line: var(--line, #222c3c);
+        --err-ink: var(--ink, #e8edf4);
+        --err-muted: var(--muted, #9aa6b8);
+        --err-solid: var(--solid, #e8edf4);
+        --err-on-solid: var(--on-solid, #0a0e14);
+        --err-danger: var(--red, #ff7a7a);
+      }
+      body {
+        margin: 0;
+        background-color: var(--err-page);
+        color: var(--err-ink);
+      }
       .error-container {
         min-height: 100vh;
         display: flex;
         align-items: center;
         justify-content: center;
-        padding: 1rem;
+        padding: 1.5rem;
       }
       .error-card {
         max-width: 28rem;
+        width: 100%;
         text-align: center;
-        padding: 2rem;
-        border-radius: 0.5rem;
-        box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        padding: 2.25rem;
+        border-radius: 22px;
+        background-color: var(--err-card);
+        border: 1px solid var(--err-line);
       }
       .error-code {
-        font-size: 4rem;
-        font-weight: bold;
-        margin-bottom: 1rem;
-        color: #ef4444;
+        font-size: 3.5rem;
+        font-weight: 700;
+        margin-bottom: 0.75rem;
+        color: var(--err-danger);
       }
       .error-title {
         font-size: 1.5rem;
         font-weight: 600;
-        margin-bottom: 1rem;
+        margin-bottom: 0.75rem;
+        color: var(--err-ink);
       }
       .error-message {
-        margin-bottom: 2rem;
-        color: #6b7280;
+        margin-bottom: 1.75rem;
+        color: var(--err-muted);
       }
       .error-actions {
         display: flex;
-        gap: 1rem;
+        gap: 0.75rem;
         justify-content: center;
         flex-wrap: wrap;
       }
-      .btn {
-        padding: 0.5rem 1rem;
-        border-radius: 0.375rem;
+      .error-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        height: 42px;
+        padding: 0 1.25rem;
+        border-radius: 999px;
         text-decoration: none;
         font-weight: 500;
-        transition: all 0.2s;
+        font-size: 0.9rem;
+        cursor: pointer;
+        border: 1px solid transparent;
       }
-      .btn-primary {
-        background-color: #1478a6;
-        color: white;
+      .error-btn-primary {
+        background-color: var(--err-solid);
+        color: var(--err-on-solid);
       }
-      .btn-primary:hover {
-        background-color: #23b5dd;
-      }
-      .btn-secondary {
-        background-color: #f3f4f6;
-        color: #374151;
-        border: 1px solid #d1d5db;
-      }
-      .btn-secondary:hover {
-        background-color: #e5e7eb;
+      .error-btn-secondary {
+        background-color: var(--err-soft);
+        color: var(--err-ink);
+        border-color: var(--err-line);
       }
       .error-details {
-        margin-top: 2rem;
-        padding-top: 2rem;
-        border-top: 1px solid #e5e7eb;
-        font-size: 0.875rem;
-        color: #6b7280;
+        margin-top: 1.75rem;
+        padding-top: 1.25rem;
+        border-top: 1px solid var(--err-line);
+        font-size: 0.85rem;
+        color: var(--err-muted);
       }
-
-      /* Dark mode styles */
-      @media (prefers-color-scheme: dark) {
-        .error-card {
-          background-color: #1f2937;
-          color: #f9fafb;
-        }
-        .error-message {
-          color: #9ca3af;
-        }
-        .btn-secondary {
-          background-color: #374151;
-          color: #f9fafb;
-          border-color: #4b5563;
-        }
-        .btn-secondary:hover {
-          background-color: #4b5563;
-        }
-        .error-details {
-          border-color: #374151;
-          color: #9ca3af;
-        }
+      .error-summary {
+        cursor: pointer;
+        margin-bottom: 0.75rem;
+      }
+      .error-dev-box {
+        text-align: left;
+        background: var(--err-soft);
+        padding: 1rem;
+        border-radius: 12px;
+        margin-top: 0.5rem;
       }
     </style>
   </head>
 
-  <body class="bg-white font-sans text-gray-900 dark:bg-gray-900 dark:text-gray-100">
+  <body class="font-sans">
     <div class="error-container">
       <div class="error-card">
         <div class="error-code">500</div>
@@ -126,8 +148,8 @@ const schema = z.object({
         </p>
 
         <div class="error-actions">
-          <a href="/" class="btn btn-primary">Go Home</a>
-          <button type="button" onclick="location.reload()" class="btn btn-secondary">
+          <a href="/" class="error-btn error-btn-primary">Go Home</a>
+          <button type="button" data-action="reload-page" class="error-btn error-btn-secondary">
             Try Again
           </button>
         </div>
@@ -135,10 +157,10 @@ const schema = z.object({
         {{#if frontend_development}}
         <div class="error-details">
           <details>
-            <summary style="cursor: pointer; margin-bottom: 1rem">
+            <summary class="error-summary">
               Technical Details (Development Mode)
             </summary>
-            <div style="text-align: left; background: #f3f4f6; padding: 1rem; border-radius: 0.25rem; margin-top: 0.5rem;">
+            <div class="error-dev-box">
               <strong>Error ID:</strong> {{error_id}}<br />
               <strong>Timestamp:</strong> {{timestamp}}<br />
               <strong>Environment:</strong> {{environment}}<br />
@@ -163,9 +185,6 @@ const schema = z.object({
         {{/if}}
       </div>
     </div>
-
-    <!-- Don't load the main app on error pages -->
-    <!-- <div id="app"></div> -->
   </body>
 </html>
 </template>

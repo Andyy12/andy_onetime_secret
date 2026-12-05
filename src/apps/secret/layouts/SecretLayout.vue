@@ -1,23 +1,20 @@
 <!-- src/apps/secret/layouts/SecretLayout.vue -->
 
-<!--
-  Secret Layout for conceal, metadata, and incoming flows.
-  Authentication-aware: uses workspace components when authenticated,
-  transactional components for public/guest access.
--->
-
 <script setup lang="ts">
-  import OrganizationContextBar from '@/apps/workspace/components/navigation/OrganizationContextBar.vue';
-  import WorkspaceFooter from '@/apps/workspace/components/layout/WorkspaceFooter.vue';
-  import ManagementHeader from '@/shared/components/layout/ManagementHeader.vue';
   import BrandedHeader from '@/apps/secret/components/layout/BrandedHeader.vue';
+  import WorkspaceFooter from '@/apps/workspace/components/layout/WorkspaceFooter.vue';
+  import OrganizationContextBar from '@/apps/workspace/components/navigation/OrganizationContextBar.vue';
+  import ManagementHeader from '@/shared/components/layout/ManagementHeader.vue';
   import TransactionalFooter from '@/shared/components/layout/TransactionalFooter.vue';
-  import BaseLayout from '@/shared/layouts/BaseLayout.vue';
-  import { useBootstrapStore } from '@/shared/stores/bootstrapStore';
-  import { useDomainsStore, useReceiptListStore } from '@/shared/stores';
+  import TransactionalHeader from '@/shared/components/layout/TransactionalHeader.vue';
+  import V14Shell from '@/shared/components/v14/V14Shell.vue';
   import { useOrgPermissions } from '@/shared/composables/useOrgPermissions';
-  import { storeToRefs } from 'pinia';
+  import BaseLayout from '@/shared/layouts/BaseLayout.vue';
+  import { useDomainsStore, useReceiptListStore } from '@/shared/stores';
+  import { useBootstrapStore } from '@/shared/stores/bootstrapStore';
+  import { useProductIdentity } from '@/shared/stores/identityStore';
   import type { LayoutProps } from '@/types/ui/layouts';
+  import { storeToRefs } from 'pinia';
   import { computed, onMounted } from 'vue';
 
   const props = withDefaults(defineProps<LayoutProps>(), {
@@ -32,67 +29,68 @@
 
   const bootstrapStore = useBootstrapStore();
   const { authenticated, domains_enabled: domainsEnabled } = storeToRefs(bootstrapStore);
+  const { isCustom } = storeToRefs(useProductIdentity());
 
-  // Store instances for centralized data loading (for authenticated view)
   const receiptListStore = useReceiptListStore();
   const domainsStore = useDomainsStore();
-
-  // Permission check for domain management (admins/owners only)
   const { canManageDomain } = useOrgPermissions();
 
-  // Load stores when authenticated (needed for workspace footer mobile nav)
   onMounted(() => {
     if (authenticated.value) {
       receiptListStore.refreshRecords(true);
-      // Only fetch domain list for users who can manage domains (admins/owners)
-      // Members get domain context from the permissions API via useDomainContext
-      if (domainsEnabled && canManageDomain.value) {
+      if (domainsEnabled.value && canManageDomain.value) {
         domainsStore.refreshRecords({ force: true });
       }
     }
   });
 
-  // Transactional layout: narrower, centered content
   const transactionalClasses = computed(() => {
-    const base = 'container mx-auto flex min-w-[320px] max-w-2xl flex-1 flex-col px-4 justify-start';
-    return props.displayMasthead ? `${base} py-8` : `${base} pt-16 pb-8`;
+    const base = 'container mx-auto flex min-w-[320px] max-w-2xl flex-1 flex-col px-2 sm:px-4 justify-start';
+    return props.displayMasthead ? `${base} py-6` : `${base} pt-10 pb-6`;
   });
 </script>
 
 <template>
   <BaseLayout v-bind="props">
-    <template #header>
-      <!-- Authenticated: ManagementHeader with context bar -->
-      <ManagementHeader v-if="authenticated" v-bind="props">
-        <OrganizationContextBar />
-      </ManagementHeader>
-      <!-- Guest: BrandedHeader switches to BrandedMastHead on custom domains,
-           preventing the canonical OTS logo/nav from leaking -->
-      <BrandedHeader v-else v-bind="props" />
-    </template>
-
     <template #main>
-      <!-- Authenticated: wider workspace-style layout -->
-      <div v-if="authenticated" class="min-h-screen bg-gray-50 dark:bg-gray-900">
-        <div class="container mx-auto min-w-[320px] max-w-4xl px-4 py-8">
-          <main class="min-w-0 flex-1">
+      <!-- Authenticated: Full Dashboard v14 shell with side rail + context bar -->
+      <V14Shell v-if="authenticated" :show-rail="true" :show-context-bar="true">
+        <template #topbar="{ modules }">
+          <ManagementHeader v-bind="props" :v14-modules="modules" />
+        </template>
+
+        <template #context-controls>
+          <OrganizationContextBar />
+        </template>
+
+        <template #default>
+          <main class="mx-auto w-full min-w-[320px] max-w-4xl flex-1">
             <slot></slot>
           </main>
-        </div>
-      </div>
-      <!-- Guest: narrower transactional layout -->
-      <div v-else class="min-h-screen bg-gray-50 dark:bg-gray-900">
-        <main :class="transactionalClasses">
-          <slot></slot>
-        </main>
-      </div>
-    </template>
+        </template>
 
-    <template #footer>
-      <!-- Authenticated: WorkspaceFooter (no region switcher, SaaS links) -->
-      <WorkspaceFooter v-if="authenticated" v-bind="props" />
-      <!-- Guest: TransactionalFooter (region switcher, toggles) -->
-      <TransactionalFooter v-else v-bind="props" />
+        <template #footer>
+          <WorkspaceFooter v-bind="props" />
+        </template>
+      </V14Shell>
+
+      <!-- Guest / Public: Dashboard v14 rounded shell (preserving custom-domain BrandedHeader) -->
+      <V14Shell v-else :show-rail="!isCustom" :show-context-bar="false" :public-width="true">
+        <template #topbar="{ modules }">
+          <BrandedHeader v-if="isCustom" v-bind="props" />
+          <TransactionalHeader v-else v-bind="props" :v14-modules="modules" />
+        </template>
+
+        <template #default>
+          <main :class="transactionalClasses">
+            <slot></slot>
+          </main>
+        </template>
+
+        <template #footer>
+          <TransactionalFooter v-bind="props" />
+        </template>
+      </V14Shell>
     </template>
   </BaseLayout>
 </template>

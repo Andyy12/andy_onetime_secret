@@ -350,5 +350,149 @@
   "web.help.default_content": {
     "text": "Please contact support for assistance",
     "content_hash": "752bca14"
+  },
+  "web.v14.reduce_motion": {
+    "text": "Reduce motion",
+    "content_hash": "297ef4c7"
+  },
+  "web.v14.reduce_motion_desc": {
+    "text": "Turn off entrance and theme transition animations.",
+    "content_hash": "2af39fda"
+  },
+  "web.v14.replay_intro": {
+    "text": "Replay intro animation",
+    "content_hash": "41118486"
+  },
+  "web.v14.replay_intro_short": {
+    "text": "Replay",
+    "content_hash": "c8dae637"
+  },
+  "web.v14.replay_intro_desc": {
+    "text": "Play the session entrance reveal again.",
+    "content_hash": "ed163f02"
+  },
+  "web.v14.search_placeholder": {
+    "text": "Search modules, quick actions, recent secrets...",
+    "content_hash": "10d44490"
+  },
+  "web.v14.search_shortcut": {
+    "text": "Search (Ctrl+K)",
+    "content_hash": "f767fd0d"
+  },
+  "web.v14.palette_actions": {
+    "text": "Quick actions",
+    "content_hash": "1810407f"
+  },
+  "web.v14.palette_modules": {
+    "text": "Modules",
+    "content_hash": "76c86c4c"
+  },
+  "web.v14.palette_settings": {
+    "text": "Account & Settings",
+    "content_hash": "456684ce"
+  },
+  "web.v14.palette_recent": {
+    "text": "Recent secrets",
+    "content_hash": "dfb6fac9"
+  },
+  "web.v14.palette_no_results": {
+    "text": "No results for \"{query}\"",
+    "content_hash": "41cd4713"
+  },
+  "web.v14.palette_move": {
+    "text": "to move",
+    "content_hash": "b65e7037"
+  },
+  "web.v14.palette_open": {
+    "text": "to open",
+    "content_hash": "9c91eab3"
+  },
+  "web.v14.palette_anywhere": {
+    "text": "anywhere",
+    "content_hash": "dc0fff90"
+  },
+  "web.v14.go_to_module": {
+    "text": "Open module",
+    "content_hash": "e4caff86"
+  },
+  "web.v14.quick_action": {
+    "text": "Quick action",
+    "content_hash": "10cca1b3"
+  },
+  "web.v14.nav_overview": {
+    "text": "Overview",
+    "content_hash": "d4b1ea57"
+  },
+  "web.v14.nav_recent": {
+    "text": "Recent",
+    "content_hash": "690dbe9d"
+  },
+  "web.v14.nav_incoming": {
+    "text": "Requests",
+    "content_hash": "ada27592"
+  },
+  "web.v14.nav_domains": {
+    "text": "Domains",
+    "content_hash": "ced67718"
+  },
+  "web.v14.nav_organizations": {
+    "text": "Organizations",
+    "content_hash": "2730183d"
+  },
+  "web.v14.nav_security": {
+    "text": "Security",
+    "content_hash": "8f6fb4eb"
+  },
+  "web.v14.nav_settings": {
+    "text": "Settings",
+    "content_hash": "74a883a0"
+  },
+  "web.v14.overview_subtitle": {
+    "text": "Create one-time encrypted links, monitor active deliveries, and verify destruction status.",
+    "content_hash": "81b7e6b1"
+  },
+  "web.v14.kpi_active": {
+    "text": "Active links",
+    "content_hash": "19c30f8c"
+  },
+  "web.v14.kpi_active_foot": {
+    "text": "Ready to be opened once",
+    "content_hash": "f0bb588c"
+  },
+  "web.v14.kpi_revealed": {
+    "text": "Revealed",
+    "content_hash": "17376ee4"
+  },
+  "web.v14.kpi_revealed_foot": {
+    "text": "Read and destroyed",
+    "content_hash": "b0fd4ca9"
+  },
+  "web.v14.kpi_total": {
+    "text": "Total shared",
+    "content_hash": "9f711137"
+  },
+  "web.v14.kpi_total_foot": {
+    "text": "Tracked in your workspace",
+    "content_hash": "e99934fe"
+  },
+  "web.v14.kpi_domains": {
+    "text": "Custom domains",
+    "content_hash": "e4351f23"
+  },
+  "web.v14.kpi_domains_foot": {
+    "text": "Active brand endpoints",
+    "content_hash": "d2c31754"
+  },
+  "web.v14.activity_popover_title": {
+    "text": "Recent secret activity",
+    "content_hash": "28ca221c"
+  },
+  "web.v14.activity_view_all": {
+    "text": "View all recent secrets",
+    "content_hash": "4f78f5e2"
+  },
+  "web.v14.activity_empty": {
+    "text": "No recent secrets yet.",
+    "content_hash": "42a3cf0b"
   }
 }
